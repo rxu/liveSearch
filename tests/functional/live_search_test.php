@@ -93,7 +93,10 @@ class live_search_test extends \phpbb_functional_test_case
 		$this->assertSame('[]', trim(self::get_content()));
 
 		self::request('GET', 'livesearch/user/0/0/0?q=admin', array(), false);
-		$this->assertNotEmpty(json_decode(self::get_content(), true));
+		$response = self::get_content();
+		$this->assertNotEmpty(json_decode($response, true));
+		$this->assertStringNotContainsString('&amp;', $response);
+		$this->assertStringContainsString('mode=viewprofile&u=', $response);
 
 		self::request('GET', 'livesearch/group/0/0/0?q=admin', array(), false);
 		$this->assertNotEmpty(json_decode(self::get_content(), true));

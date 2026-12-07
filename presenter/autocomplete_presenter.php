@@ -113,7 +113,7 @@ class autocomplete_presenter
 			$contacts[] = array(
 				'profile',
 				$this->user->lang['LIVE_SEARCH_GO_PROFILE'],
-				append_sid("{$this->phpbb_root_path}memberlist.$this->php_ext", 'mode=viewprofile&amp;u=' . $user_id),
+				append_sid("{$this->phpbb_root_path}memberlist.$this->php_ext", 'mode=viewprofile&u=' . $user_id, false),
 			);
 		}
 
@@ -190,7 +190,7 @@ class autocomplete_presenter
 
 		if ($this->config['allow_privmsg'] && $this->auth->acl_get('u_sendpm') && $can_receive_pm)
 		{
-			return append_sid("{$this->phpbb_root_path}ucp.$this->php_ext", 'i=pm&amp;mode=compose&amp;u' . (int) $seeking_user['user_id']);
+			return append_sid("{$this->phpbb_root_path}ucp.$this->php_ext", 'i=pm&mode=compose&u' . (int) $seeking_user['user_id'], false);
 		}
 
 		return '';
@@ -210,7 +210,7 @@ class autocomplete_presenter
 			&& ((!empty($seeking_user['user_allow_viewemail']) && $this->auth->acl_get('u_sendemail')) || $this->auth->acl_get('a_email')))
 		{
 			return ($this->config['board_email_form'] && $this->config['email_enable'])
-				? append_sid("{$this->phpbb_root_path}memberlist.$this->php_ext", "email&amp;u=$seeking_user_id")
+				? append_sid("{$this->phpbb_root_path}memberlist.$this->php_ext", "email&u=$seeking_user_id", false)
 				: (($this->config['board_hide_emails'] && !$this->auth->acl_get('a_email')) ? '' : 'mailto:' . $seeking_user['user_email']);
 		}
 
@@ -229,7 +229,7 @@ class autocomplete_presenter
 
 		if ((int) $this->user->data['user_id'] !== ANONYMOUS && !empty($seeking_user['user_jabber']) && $this->auth->acl_get('u_sendim'))
 		{
-			return append_sid("{$this->phpbb_root_path}memberlist.$this->php_ext", "mode=contact&amp;action=jabber&amp;u=$seeking_user_id");
+			return append_sid("{$this->phpbb_root_path}memberlist.$this->php_ext", "mode=contact&action=jabber&u=$seeking_user_id", false);
 		}
 
 		return '';
