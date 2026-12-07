@@ -97,7 +97,7 @@ only screen and (max-width: 760px),
 	height: 14px;
 	padding: 0;
 	border: 0;
-	background: transparent url("./images/show-hide.png") no-repeat 0 14px;
+	background: transparent url("./images/show-hide.png") no-repeat 0 -14px;
 	cursor: pointer;
 	z-index: 12;
 }

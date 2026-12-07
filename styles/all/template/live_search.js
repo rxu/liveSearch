@@ -7,7 +7,9 @@
 
         var $btn = $('#livesearch_btn');
         var $panel = $('#livesearch');
-        var key = '_eye_ls_eye';
+        // Versioned key: the pre-4.0 extension stored its own state under
+        // '_eye_ls_eye', so a new key keeps the panel visible after upgrade.
+        var key = '_eye_ls_eye_4';
         var visible = true;
 
         try {
