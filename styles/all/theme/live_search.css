@@ -93,16 +93,26 @@ only screen and (max-width: 760px),
 	position: fixed;
 	top: 24px;
 	right: 8px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
 	width: 14px;
 	height: 14px;
 	padding: 0;
 	border: 0;
-	background: transparent url("./images/show-hide.png") no-repeat 0 -14px;
+	background: none;
+	color: inherit;
+	font-size: 14px;
+	line-height: 1;
 	cursor: pointer;
 	z-index: 12;
 }
-.livesearch-eye.livesearch-eye-closed {
-	background-position: 0 0;
+.livesearch-eye:focus {
+	outline: none;
+}
+.livesearch-eye:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
 }
 @media only screen and (max-width: 760px) {
 	.livesearch-eye {

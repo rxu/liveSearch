@@ -32,6 +32,7 @@ class live_search_test extends \phpbb_functional_test_case
 		// The eye toggle is rendered and the old plugin is gone.
 		$crawler = self::request('GET', 'index.php');
 		$this->assertSame(1, $crawler->filter('#livesearch-eye')->count());
+		$this->assertSame(1, $crawler->filter('#livesearch-eye i.fa-eye')->count());
 		$this->assertSame(0, $crawler->filter('script[src*="jquery.eye"]')->count());
 		$this->assertSame(0, $crawler->filter('link[href*="jquery.eye"]')->count());
 

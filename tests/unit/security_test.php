@@ -65,5 +65,6 @@ class security_test extends \phpbb_test_case
 	public function test_eye_plugin_assets_are_removed()
 	{
 		$this->assertDirectoryNotExists($this->get_ext_path() . '/styles/all/jquery.eye');
+		$this->assertFileNotExists($this->get_ext_path() . '/styles/all/theme/images/show-hide.png');
 	}
 }

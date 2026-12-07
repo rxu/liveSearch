@@ -7,6 +7,7 @@
 
         var $btn = $('#livesearch_btn');
         var $panel = $('#livesearch');
+        var $icon = $eye.find('i');
         // Versioned key: the pre-4.0 extension stored its own state under
         // '_eye_ls_eye', so a new key keeps the panel visible after upgrade.
         var key = '_eye_ls_eye_4';
@@ -21,8 +22,9 @@
             if (!visible) {
                 $panel.hide();
             }
-            $eye.toggleClass('livesearch-eye-closed', !visible)
-                .attr('aria-pressed', visible ? 'true' : 'false')
+            $icon.toggleClass('fa-eye', visible)
+                .toggleClass('fa-eye-slash', !visible);
+            $eye.attr('aria-pressed', visible ? 'true' : 'false')
                 .attr('title', visible ? LIVE_SEARCH_EYE_BUTTON_CLOSE_T : LIVE_SEARCH_EYE_BUTTON_OPEN_T)
                 .attr('aria-label', visible ? LIVE_SEARCH_EYE_BUTTON_CLOSE_T : LIVE_SEARCH_EYE_BUTTON_OPEN_T);
         }
