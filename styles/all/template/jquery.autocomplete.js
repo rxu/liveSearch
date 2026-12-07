@@ -483,7 +483,14 @@
 
         // Do not leave an empty bordered dropdown behind when nothing matched.
         if (numResults === 0) {
-            this.dom.$results.hide().empty();
+            if (!this.options.noResultsText) {
+                this.dom.$results.hide().empty();
+                return;
+            }
+            this.position();
+            this.dom.$results
+                .html($('<div></div>').addClass('acNoResults').text(this.options.noResultsText))
+                .show();
             return;
         }
 
@@ -704,6 +711,7 @@
         onNoMatch: false,
         fixedPos: true,
         hideAfterSelect:true,
+        noResultsText: '',
         zIndex:6
     };
 

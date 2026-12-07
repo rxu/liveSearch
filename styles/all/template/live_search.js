@@ -1,4 +1,8 @@
 (function ($) {
+    if (typeof LIVE_SEARCH_NO_RESULTS !== 'undefined') {
+        $.fn.autocomplete_ls.defaults.noResultsText = LIVE_SEARCH_NO_RESULTS;
+    }
+
     function initEye() {
         var $eye = $('#livesearch-eye');
         if (!$eye.length) {

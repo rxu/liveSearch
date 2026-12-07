@@ -74,6 +74,7 @@ $lang = array_merge($lang, array(
 	//*******version 2.0.2.*******
 	'LIVE_SEARCH_YOU_SELECTED_TOPIC'	=> 'Вы выбрали тему номер ',
 	//*******version 4.0.*******
+	'LIVE_SEARCH_NO_RESULTS'	=> 'Ничего не найдено',
 	'LIVE_SEARCH_OLD_EXTENSION_INSTALLED'	=> 'Старая версия расширения Live Search (alg/liveSearch) всё ещё установлена. Перед установкой этой версии отключите её и удалите данные старого расширения в разделе «Настройка → Управление расширениями».',
 
 ));
