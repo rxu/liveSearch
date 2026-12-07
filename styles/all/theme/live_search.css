@@ -6,12 +6,6 @@
 	height: 16px;
 	width: 16px;
 }
-.ls_search_user_pm
-{
-    position:absolute;
-}
-/* #leavesearch,
-#leavesearch_btn, */
 .livesearch,
 .livesearch-btn {
 	border-radius: 0px 0px 10px 10px;
@@ -62,16 +56,6 @@
     right: 10px;
 }
 
-.phpbb_vk-icon {
-
-  background: url("./images/vk.png") no-repeat scroll 0 0 rgba(0, 0, 0, 0);
-  cursor: pointer;
-  height: 16px;
-  position: relative;
-  width: 16px;
-
-}
-
 .livesearch-disable {
 	opacity:0.3;
     filter:alpha(opacity=30);
@@ -86,14 +70,6 @@
 	left: 0px;
 	max-width: 1281px;
 }
-/*@media only screen and (max-width: 700px)
-, only screen and (max-device-width: 700px)
-{
-    #leavesearch_btn
-	{
-		display:none;
-    }
-}*/
 @media
 only screen and (max-width: 760px),
 (min-device-width: 768px) and (max-device-width: 1024px)
