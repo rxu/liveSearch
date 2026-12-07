@@ -164,6 +164,20 @@ class search_policy
 	}
 
 	/**
+	 * Get forum ids that may be offered in the forum search.
+	 *
+	 * @return array
+	 */
+	public function get_visible_forum_ids()
+	{
+		return array_values(array_diff(
+			$this->get_readable_forum_ids(),
+			$this->get_configured_forum_ids(),
+			$this->get_locked_forum_ids()
+		));
+	}
+
+	/**
 	 * Check whether the user may read the forum.
 	 *
 	 * @param int $forum_id
@@ -175,21 +189,68 @@ class search_policy
 	}
 
 	/**
-	 * Get forum ids excluded from searches (unreadable and configured ones).
+	 * Get forum ids excluded from topic searches.
 	 *
 	 * @return array
 	 */
 	public function get_excluded_forum_ids()
 	{
 		$excluded = array_map('intval', array_keys($this->auth->acl_getf('!f_read', true)));
+		$excluded = array_merge($excluded, array_map('intval', array_keys($this->auth->acl_getf('!f_search', true))));
 
-		if (!empty($this->config['live_search_exclude_forums']))
-		{
-			$configured = array_filter(array_map('intval', explode(',', $this->config['live_search_exclude_forums'])));
-			$excluded = array_merge($excluded, $configured);
-		}
+		return $this->merge_excluded_forums($excluded);
+	}
+
+	/**
+	 * Get forum ids excluded from the user's topic and post listings.
+	 *
+	 * Author searches only require f_read in phpBB, f_search does not apply.
+	 *
+	 * @return array
+	 */
+	public function get_author_excluded_forum_ids()
+	{
+		return $this->merge_excluded_forums(
+			array_map('intval', array_keys($this->auth->acl_getf('!f_read', true)))
+		);
+	}
+
+	/**
+	 * Get ids of password-protected forums not unlocked in this session.
+	 *
+	 * @return array
+	 */
+	public function get_locked_forum_ids()
+	{
+		return array_map('intval', $this->user->get_passworded_forums());
+	}
+
+	/**
+	 * Add configured and password-locked forums to an exclusion list.
+	 *
+	 * @param array $excluded
+	 * @return array
+	 */
+	protected function merge_excluded_forums(array $excluded)
+	{
+		$excluded = array_merge($excluded, $this->get_configured_forum_ids(), $this->get_locked_forum_ids());
 
 		return array_values(array_unique($excluded));
+	}
+
+	/**
+	 * Get forum ids excluded in the ACP settings.
+	 *
+	 * @return array
+	 */
+	protected function get_configured_forum_ids()
+	{
+		if (empty($this->config['live_search_exclude_forums']))
+		{
+			return array();
+		}
+
+		return array_values(array_unique(array_filter(array_map('intval', explode(',', $this->config['live_search_exclude_forums'])))));
 	}
 
 	/**

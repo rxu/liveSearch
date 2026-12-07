@@ -56,5 +56,9 @@ class acp_test extends \phpbb_functional_test_case
 		$result = $db->sql_query('SELECT config_value FROM ' . CONFIG_TABLE . " WHERE config_name = 'live_search_exclude_forums'");
 		$this->assertSame('1,2', $db->sql_fetchfield('config_value'));
 		$db->sql_freeresult($result);
+
+		// Excluded forums are also hidden from the forum autocomplete.
+		self::request('GET', 'livesearch/forum/0/0/0?q=' . rawurlencode('Your'), array(), false);
+		$this->assertSame('[]', trim(self::get_content()));
 	}
 }

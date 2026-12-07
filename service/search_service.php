@@ -51,13 +51,21 @@ class search_service
 	 * Search forums.
 	 *
 	 * @param string $q
+	 * @param array|null $only_forum_ids	Limit the results to these forum ids
 	 * @return array
 	 */
-	public function search_forums($q)
+	public function search_forums($q, ?array $only_forum_ids = null)
 	{
+		$forum_ids = $this->policy->get_visible_forum_ids();
+
+		if ($only_forum_ids !== null)
+		{
+			$forum_ids = array_values(array_intersect($forum_ids, $only_forum_ids));
+		}
+
 		$rows = $this->repository->find_forums(
 			$q,
-			$this->policy->get_readable_forum_ids(),
+			$forum_ids,
 			$this->policy->get_limit('forum')
 		);
 

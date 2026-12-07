@@ -403,23 +403,36 @@
 
     function forum_search(elem, cbo)
     {
-                $(elem).autocomplete_ls(
-                {
-		            url: U_FORUM_LS_PATH,
-		            sortResults: false,
-		            width: 600,
-		            maxItemsToShow: maxItemsToShow_forum,
-		            selectFirst: true,
-		            minChars: minChars_forum,
-                    fixedPos:false,
-                    showResult: function (value, data) {
-                        return '<span style="">' + hilight(value, $(elem).val()) + '</span>';
-                    },
-                    onItemSelect: function (item) {
-                        select_combo(item, cbo);
-                    },
+        var options = {
+            url: U_FORUM_LS_PATH,
+            sortResults: false,
+            width: 600,
+            maxItemsToShow: maxItemsToShow_forum,
+            selectFirst: true,
+            minChars: minChars_forum,
+            fixedPos:false,
+            showResult: function (value, data) {
+                return '<span style="">' + hilight(value, $(elem).val()) + '</span>';
+            },
+            onItemSelect: function (item) {
+                select_combo(item, cbo);
+            }
+        };
 
-                });
+        // Only offer the destinations that can be selected in the dialog.
+        if ($(cbo).length)
+        {
+            var forum_ids = [];
+            $(cbo).find('option').each(function () {
+                if (!this.disabled)
+                {
+                    forum_ids.push(this.value);
+                }
+            });
+            options.extraParams = { forum_ids: forum_ids.join(',') };
+        }
+
+        $(elem).autocomplete_ls(options);
     }
 
 
