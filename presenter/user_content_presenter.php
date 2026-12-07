@@ -74,6 +74,13 @@ class user_content_presenter
 	 */
 	public function topic_tpl_ary(array $row, array $rowset)
 	{
+		// topic_status() is part of the display functions, which app.php does
+		// not load by default.
+		if (!function_exists('topic_status'))
+		{
+			include($this->phpbb_root_path . 'includes/functions_display.' . $this->php_ext);
+		}
+
 		$ls_forum_id = (int) $row['forum_id'];
 		$ls_topic_id = (int) $row['topic_id'];
 
