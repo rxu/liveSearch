@@ -480,6 +480,13 @@
 
         var i, result, $li, extraWidth, first = false, $first = false;
         var numResults = this.options.maxItemsToShow > 0 ? Math.min(this.options.maxItemsToShow, results.length) : results.length;
+
+        // Do not leave an empty bordered dropdown behind when nothing matched.
+        if (numResults === 0) {
+            this.dom.$results.hide().empty();
+            return;
+        }
+
         for (i = 0; i < numResults; i++) {
             result = results[i];
             $li = $('<li>' + this.showResult(result.value, result.data) + '</li>');
