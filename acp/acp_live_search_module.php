@@ -7,7 +7,7 @@
 *
 */
 
-namespace alg\liveSearch\acp;
+namespace alg\livesearch\acp;
 
 /**
 * @package acp

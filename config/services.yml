@@ -1,8 +1,8 @@
 imports:
     - { resource: tables.yml }
 services:
-    alg.liveSearch.listener:
-        class: alg\liveSearch\event\listener
+    alg.livesearch.listener:
+        class: alg\livesearch\event\listener
         arguments:
             - '@config'
             - '@template'
@@ -14,30 +14,30 @@ services:
         tags:
             - { name: event.listener }
 
-    alg.liveSearch.search_policy:
-        class: alg\liveSearch\service\search_policy
+    alg.livesearch.search_policy:
+        class: alg\livesearch\service\search_policy
         arguments:
             - '@config'
             - '@auth'
             - '@user'
 
-    alg.liveSearch.search_repository:
-        class: alg\liveSearch\repository\search_repository
+    alg.livesearch.search_repository:
+        class: alg\livesearch\repository\search_repository
         arguments:
             - '@dbal.conn'
             - '@content.visibility'
             - '@dispatcher'
             - '%tables.groups%'
 
-    alg.liveSearch.user_content_repository:
-        class: alg\liveSearch\repository\user_content_repository
+    alg.livesearch.user_content_repository:
+        class: alg\livesearch\repository\user_content_repository
         arguments:
             - '@dbal.conn'
             - '@content.visibility'
             - '@dispatcher'
 
-    alg.liveSearch.autocomplete_presenter:
-        class: alg\liveSearch\presenter\autocomplete_presenter
+    alg.livesearch.autocomplete_presenter:
+        class: alg\livesearch\presenter\autocomplete_presenter
         arguments:
             - '@config'
             - '@auth'
@@ -45,8 +45,8 @@ services:
             - '%core.root_path%'
             - '%core.php_ext%'
 
-    alg.liveSearch.user_content_presenter:
-        class: alg\liveSearch\presenter\user_content_presenter
+    alg.livesearch.user_content_presenter:
+        class: alg\livesearch\presenter\user_content_presenter
         arguments:
             - '@config'
             - '@auth'
@@ -57,33 +57,33 @@ services:
             - '%core.root_path%'
             - '%core.php_ext%'
 
-    alg.liveSearch.search_service:
-        class: alg\liveSearch\service\search_service
+    alg.livesearch.search_service:
+        class: alg\livesearch\service\search_service
         arguments:
-            - '@alg.liveSearch.search_policy'
-            - '@alg.liveSearch.search_repository'
-            - '@alg.liveSearch.autocomplete_presenter'
+            - '@alg.livesearch.search_policy'
+            - '@alg.livesearch.search_repository'
+            - '@alg.livesearch.autocomplete_presenter'
             - '@dispatcher'
             - '@user'
 
-    alg.liveSearch.user_content_service:
-        class: alg\liveSearch\service\user_content_service
+    alg.livesearch.user_content_service:
+        class: alg\livesearch\service\user_content_service
         arguments:
-            - '@alg.liveSearch.search_policy'
-            - '@alg.liveSearch.user_content_repository'
-            - '@alg.liveSearch.user_content_presenter'
+            - '@alg.livesearch.search_policy'
+            - '@alg.livesearch.user_content_repository'
+            - '@alg.livesearch.user_content_presenter'
             - '@config'
             - '@user'
             - '@pagination'
             - '@controller.helper'
             - '@dispatcher'
 
-    alg.liveSearch.liveSearch_ajax_handler:
-        class: alg\liveSearch\controller\livesearch_ajax_handler
+    alg.livesearch.livesearch_ajax_handler:
+        class: alg\livesearch\controller\livesearch_ajax_handler
         arguments:
-            - '@alg.liveSearch.search_policy'
-            - '@alg.liveSearch.search_service'
-            - '@alg.liveSearch.user_content_service'
+            - '@alg.livesearch.search_policy'
+            - '@alg.livesearch.search_service'
+            - '@alg.livesearch.user_content_service'
             - '@template'
             - '@user'
             - '@request'

@@ -1,28 +1,28 @@
 <?php
 /**
  *
- * @package liveSearch
+ * @package livesearch
  * @copyright (c) 2014 alg
  * @license http://opensource.org/licenses/gpl-2.0.php GNU General Public License v2
  *
  */
 
-namespace alg\liveSearch\controller;
+namespace alg\livesearch\controller;
 
 use Symfony\Component\HttpFoundation\JsonResponse;
 
 /**
  * Live search controller.
  */
-class liveSearch_ajax_handler
+class livesearch_ajax_handler
 {
-	/** @var \alg\liveSearch\service\search_policy */
+	/** @var \alg\livesearch\service\search_policy */
 	protected $policy;
 
-	/** @var \alg\liveSearch\service\search_service */
+	/** @var \alg\livesearch\service\search_service */
 	protected $search_service;
 
-	/** @var \alg\liveSearch\service\user_content_service */
+	/** @var \alg\livesearch\service\user_content_service */
 	protected $user_content_service;
 
 	/** @var \phpbb\template\template */
@@ -46,9 +46,9 @@ class liveSearch_ajax_handler
 	/**
 	 * Constructor
 	 *
-	 * @param \alg\liveSearch\service\search_policy			$policy
-	 * @param \alg\liveSearch\service\search_service			$search_service
-	 * @param \alg\liveSearch\service\user_content_service	$user_content_service
+	 * @param \alg\livesearch\service\search_policy			$policy
+	 * @param \alg\livesearch\service\search_service			$search_service
+	 * @param \alg\livesearch\service\user_content_service	$user_content_service
 	 * @param \phpbb\template\template						$template
 	 * @param \phpbb\user									$user
 	 * @param \phpbb\request\request_interface				$request
@@ -56,7 +56,7 @@ class liveSearch_ajax_handler
 	 * @param string										$phpbb_root_path
 	 * @param string										$php_ext
 	 */
-	public function __construct(\alg\liveSearch\service\search_policy $policy, \alg\liveSearch\service\search_service $search_service, \alg\liveSearch\service\user_content_service $user_content_service, \phpbb\template\template $template, \phpbb\user $user, \phpbb\request\request_interface $request, \phpbb\pagination $pagination, $phpbb_root_path, $php_ext)
+	public function __construct(\alg\livesearch\service\search_policy $policy, \alg\livesearch\service\search_service $search_service, \alg\livesearch\service\user_content_service $user_content_service, \phpbb\template\template $template, \phpbb\user $user, \phpbb\request\request_interface $request, \phpbb\pagination $pagination, $phpbb_root_path, $php_ext)
 	{
 		$this->policy = $policy;
 		$this->search_service = $search_service;
@@ -87,7 +87,7 @@ class liveSearch_ajax_handler
 
 		$q = utf8_strtoupper(utf8_normalize_nfc($this->request->variable('q', '', true)));
 
-		$this->user->add_lang_ext('alg/liveSearch', 'live_search');
+		$this->user->add_lang_ext('alg/livesearch', 'live_search');
 
 		if (!$this->policy->is_allowed($action) || !$this->policy->is_query_valid($action, $q))
 		{

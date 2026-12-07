@@ -8,7 +8,7 @@
  *
  */
 
-namespace alg\liveSearch\tests\unit;
+namespace alg\livesearch\tests\unit;
 
 /**
  * @group unit

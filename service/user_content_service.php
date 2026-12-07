@@ -1,13 +1,13 @@
 <?php
 /**
  *
- * @package liveSearch
+ * @package livesearch
  * @copyright (c) 2014 alg
  * @license http://opensource.org/licenses/gpl-2.0.php GNU General Public License v2
  *
  */
 
-namespace alg\liveSearch\service;
+namespace alg\livesearch\service;
 
 /**
  * User topics and posts page use cases.
@@ -17,10 +17,10 @@ class user_content_service
 	/** @var search_policy */
 	protected $policy;
 
-	/** @var \alg\liveSearch\repository\user_content_repository */
+	/** @var \alg\livesearch\repository\user_content_repository */
 	protected $repository;
 
-	/** @var \alg\liveSearch\presenter\user_content_presenter */
+	/** @var \alg\livesearch\presenter\user_content_presenter */
 	protected $presenter;
 
 	/** @var \phpbb\config\config */
@@ -42,15 +42,15 @@ class user_content_service
 	 * Constructor
 	 *
 	 * @param search_policy											$policy
-	 * @param \alg\liveSearch\repository\user_content_repository		$repository
-	 * @param \alg\liveSearch\presenter\user_content_presenter		$presenter
+	 * @param \alg\livesearch\repository\user_content_repository		$repository
+	 * @param \alg\livesearch\presenter\user_content_presenter		$presenter
 	 * @param \phpbb\config\config									$config
 	 * @param \phpbb\user											$user
 	 * @param \phpbb\pagination										$pagination
 	 * @param \phpbb\controller\helper								$controller_helper
 	 * @param \phpbb\event\dispatcher_interface						$dispatcher
 	 */
-	public function __construct(search_policy $policy, \alg\liveSearch\repository\user_content_repository $repository, \alg\liveSearch\presenter\user_content_presenter $presenter, \phpbb\config\config $config, \phpbb\user $user, \phpbb\pagination $pagination, \phpbb\controller\helper $controller_helper, \phpbb\event\dispatcher_interface $dispatcher)
+	public function __construct(search_policy $policy, \alg\livesearch\repository\user_content_repository $repository, \alg\livesearch\presenter\user_content_presenter $presenter, \phpbb\config\config $config, \phpbb\user $user, \phpbb\pagination $pagination, \phpbb\controller\helper $controller_helper, \phpbb\event\dispatcher_interface $dispatcher)
 	{
 		$this->policy = $policy;
 		$this->repository = $repository;
@@ -113,7 +113,7 @@ class user_content_service
 			}
 		}
 
-		$u_search = $this->controller_helper->route('alg_liveSearch_controller', array(
+		$u_search = $this->controller_helper->route('alg_livesearch_controller', array(
 			'action'	=> 'usertopic',
 			'forum'		=> $forum_id,
 			'topic'		=> $topic_id,
@@ -223,7 +223,7 @@ class user_content_service
 			}
 		}
 
-		$u_search = $this->controller_helper->route('alg_liveSearch_controller', array(
+		$u_search = $this->controller_helper->route('alg_livesearch_controller', array(
 			'action'	=> 'userpost',
 			'forum'		=> $forum_id,
 			'topic'		=> $topic_id,

@@ -8,7 +8,7 @@
  *
  */
 
-namespace alg\liveSearch\tests\functional;
+namespace alg\livesearch\tests\functional;
 
 /**
  * @group functional
@@ -17,7 +17,7 @@ class acp_test extends \phpbb_functional_test_case
 {
 	static protected function setup_extensions()
 	{
-		return array('alg/liveSearch');
+		return array('alg/livesearch');
 	}
 
 	public function test_acp_module()
@@ -25,7 +25,7 @@ class acp_test extends \phpbb_functional_test_case
 		$this->login();
 		$this->admin_login();
 
-		$crawler = self::request('GET', "adm/index.php?sid={$this->sid}&i=-alg-liveSearch-acp-acp_live_search_module&mode=live_search");
+		$crawler = self::request('GET', "adm/index.php?sid={$this->sid}&i=-alg-livesearch-acp-acp_live_search_module&mode=live_search");
 		$form = $crawler->selectButton('Submit')->form();
 		$values = $form->getValues();
 		$values['live_search_min_num_symblols_forum'] = 5;

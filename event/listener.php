@@ -1,13 +1,13 @@
 <?php
 /**
  *
- * @package liveSearch
+ * @package livesearch
  * @copyright (c) 2014 alg
  * @license http://opensource.org/licenses/gpl-2.0.php GNU General Public License v2
  *
  */
 
-namespace alg\liveSearch\event;
+namespace alg\livesearch\event;
 
 /**
 * Event listener
@@ -48,7 +48,7 @@ class listener implements EventSubscriberInterface
 	}
 	public function modify_mcp_modules_display_option($event)
 	{
-		$this->user->add_lang_ext  ('alg/liveSearch', 'live_search');
+		$this->user->add_lang_ext  ('alg/livesearch', 'live_search');
 		$is_livesearch_mcp = isset($this->config['live_search_on_off_mcp']) && $this->config['live_search_on_off_mcp'] ? true : false;
 
 		$this->template->assign_vars(array(
@@ -95,7 +95,7 @@ class listener implements EventSubscriberInterface
 
 	public function adm_page_header($event)
 	{
-		$this->user->add_lang_ext('alg/liveSearch', 'live_search');
+		$this->user->add_lang_ext('alg/livesearch', 'live_search');
 		$is_livesearch_acp = isset($this->config['live_search_on_off_acp']) && $this->config['live_search_on_off_acp'] ? true : false;
 		$this->template->assign_vars(array(
 				'S_LIVESEARCH_ACP'	=>  $is_livesearch_acp,
@@ -121,7 +121,7 @@ class listener implements EventSubscriberInterface
 		}
 		$mode = utf8_normalize_nfc($this->request->variable('mode', '',true));
 			$this->template->assign_vars(array(
-				'U_ADMIN_LIVESEARCH_PATH'					=> $this->phpbb_root_path . 'app.' . $this->php_ext . '/liveSearch/',
+				'U_ADMIN_LIVESEARCH_PATH'					=> $this->phpbb_root_path . 'app.' . $this->php_ext . '/livesearch/',
 				'LIVE_SEARCH_MIN_NUM_SYMBLOLS_USER_ACP'		=>  isset($this->config['live_search_min_num_symblols_acp_user']) ? $this->config['live_search_min_num_symblols_acp_user'] : 0,
 				'LIVE_SEARCH_MIN_NUM_SYMBLOLS_FORUM_ACP'	=>  isset($this->config['live_search_min_num_symblols_acp_forum']) ? $this->config['live_search_min_num_symblols_acp_forum'] : 0,
 				'LIVE_SEARCH_MIN_NUM_SYMBLOLS_GROUP_ACP'	=>  isset($this->config['live_search_min_num_symblols_acp_group']) ? $this->config['live_search_min_num_symblols_acp_group'] : 0,
@@ -265,7 +265,7 @@ class listener implements EventSubscriberInterface
 			? array_map('intval', array_filter(explode(',', $this->config['live_search_exclude_forums'])))
 			: array();
 		$forum_exclude = $forum_id && in_array((int) $forum_id, $exclude_forums, true);
-		$this->user->add_lang_ext('alg/liveSearch', 'live_search');
+		$this->user->add_lang_ext('alg/livesearch', 'live_search');
 		$on_off_forum = isset($this->config['live_search_on_off_forum']) ? (bool) $this->config['live_search_on_off_forum'] : false;
 		$on_off_topic = isset($this->config['live_search_on_off_topic']) ? (bool) $this->config['live_search_on_off_topic'] : false;
 		$on_off_post = isset($this->config['live_search_on_off_post']) ? (bool) $this->config['live_search_on_off_post'] : false;
@@ -303,13 +303,13 @@ class listener implements EventSubscriberInterface
 		}
 
 		$this->template->assign_vars(array(
-			'U_FORUM_LS_PATH'				=> append_sid("{$this->phpbb_root_path}app.$this->php_ext/liveSearch/forum/0/0/0"),
-			'U_TOPIC_LS_PATH'				=> append_sid("{$this->phpbb_root_path}app.$this->php_ext/liveSearch/topic/0/0/0"),
-			'U_SIMILARTOPIC_LS_PATH'				=> append_sid("{$this->phpbb_root_path}app.$this->php_ext/liveSearch/similartopic/0/0/0"),
-			'U_USER_LS_PATH'				=> append_sid("{$this->phpbb_root_path}app.$this->php_ext/liveSearch/user/0/0/0"),
-			'U_USERTOPIC_LS_PATH'				=> $this->phpbb_root_path . 'app.' . $this->php_ext . '/liveSearch/usertopic/',
-			'U_USERPOST_LS_PATH'				=> $this->phpbb_root_path . 'app.' . $this->php_ext . '/liveSearch/userpost/',
-			'U_USER_PM_LS_PATH'				=> append_sid("{$this->phpbb_root_path}app.$this->php_ext/liveSearch/userpm/0/0/0"),
+			'U_FORUM_LS_PATH'				=> append_sid("{$this->phpbb_root_path}app.$this->php_ext/livesearch/forum/0/0/0"),
+			'U_TOPIC_LS_PATH'				=> append_sid("{$this->phpbb_root_path}app.$this->php_ext/livesearch/topic/0/0/0"),
+			'U_SIMILARTOPIC_LS_PATH'				=> append_sid("{$this->phpbb_root_path}app.$this->php_ext/livesearch/similartopic/0/0/0"),
+			'U_USER_LS_PATH'				=> append_sid("{$this->phpbb_root_path}app.$this->php_ext/livesearch/user/0/0/0"),
+			'U_USERTOPIC_LS_PATH'				=> $this->phpbb_root_path . 'app.' . $this->php_ext . '/livesearch/usertopic/',
+			'U_USERPOST_LS_PATH'				=> $this->phpbb_root_path . 'app.' . $this->php_ext . '/livesearch/userpost/',
+			'U_USER_PM_LS_PATH'				=> append_sid("{$this->phpbb_root_path}app.$this->php_ext/livesearch/userpm/0/0/0"),
 			'U_MEMBERLIST_LS_PATH'			=> append_sid("{$this->phpbb_root_path}memberlist.$this->php_ext", "mode="),
 			'U_UCP_LS_PATH'			=> append_sid("{$this->phpbb_root_path}ucp.$this->php_ext", "mode="),
 			'U_FORUM_REDIRECT'		=> append_sid("{$this->phpbb_root_path}viewforum.$this->php_ext", ""),

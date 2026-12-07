@@ -8,9 +8,9 @@
  *
  */
 
-namespace alg\liveSearch\tests\unit;
+namespace alg\livesearch\tests\unit;
 
-use alg\liveSearch\service\search_service;
+use alg\livesearch\service\search_service;
 
 /**
  * @group unit
@@ -26,14 +26,14 @@ class search_service_test extends \phpbb_test_case
 	 */
 	protected function get_service(array $repository_methods, array $presenter_methods)
 	{
-		$policy = $this->getMockBuilder('\alg\liveSearch\service\search_policy')
+		$policy = $this->getMockBuilder('\alg\livesearch\service\search_policy')
 			->disableOriginalConstructor()
 			->getMock();
 		$policy->method('get_readable_forum_ids')->willReturn(array(1));
 		$policy->method('get_excluded_forum_ids')->willReturn(array(2));
 		$policy->method('get_limit')->willReturn(2);
 
-		$repository = $this->getMockBuilder('\alg\liveSearch\repository\search_repository')
+		$repository = $this->getMockBuilder('\alg\livesearch\repository\search_repository')
 			->disableOriginalConstructor()
 			->getMock();
 		foreach ($repository_methods as $method => $return)
@@ -41,7 +41,7 @@ class search_service_test extends \phpbb_test_case
 			$repository->method($method)->willReturn($return);
 		}
 
-		$presenter = $this->getMockBuilder('\alg\liveSearch\presenter\autocomplete_presenter')
+		$presenter = $this->getMockBuilder('\alg\livesearch\presenter\autocomplete_presenter')
 			->disableOriginalConstructor()
 			->getMock();
 		foreach ($presenter_methods as $method => $callback)

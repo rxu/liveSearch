@@ -1,13 +1,13 @@
 <?php
 /**
 *
-* @package liveSearch 3.2
+* @package livesearch 3.2
 * @copyright (c) alg
 * @license http://opensource.org/licenses/gpl-license.php GNU Public License
 *
 */
 
-namespace alg\liveSearch\migrations;
+namespace alg\livesearch\migrations;
 
 class v_3_0 extends \phpbb\db\migration\migration
 {
@@ -24,7 +24,7 @@ class v_3_0 extends \phpbb\db\migration\migration
 	}
 	static public function depends_on()
 	{
-		return array('\alg\liveSearch\migrations\v_2_2');
+		return array('\alg\livesearch\migrations\v_2_2');
 	}
 
 	public function update_data()

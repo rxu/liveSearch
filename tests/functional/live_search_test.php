@@ -8,7 +8,7 @@
  *
  */
 
-namespace alg\liveSearch\tests\functional;
+namespace alg\livesearch\tests\functional;
 
 /**
  * @group functional
@@ -17,7 +17,7 @@ class live_search_test extends \phpbb_functional_test_case
 {
 	static protected function setup_extensions()
 	{
-		return array('alg/liveSearch');
+		return array('alg/livesearch');
 	}
 
 	public function test_search_endpoints()
@@ -40,11 +40,11 @@ class live_search_test extends \phpbb_functional_test_case
 		$this->assertSame(1, $crawler->filter('input.user-live-search_pm')->count());
 
 		// Empty queries must not return the whole board.
-		self::request('GET', 'liveSearch/topic/0/0/0?q=', array(), false);
+		self::request('GET', 'livesearch/topic/0/0/0?q=', array(), false);
 		$this->assertSame('[]', trim(self::get_content()));
 
 		// Search results are a JSON array; the payload stays percent-encoded.
-		self::request('GET', 'liveSearch/topic/0/0/0?q=' . rawurlencode('%3Cimg'), array(), false);
+		self::request('GET', 'livesearch/topic/0/0/0?q=' . rawurlencode('%3Cimg'), array(), false);
 		$response = self::get_content();
 		$data = json_decode($response, true);
 
@@ -54,24 +54,24 @@ class live_search_test extends \phpbb_functional_test_case
 		$this->assertStringNotContainsString('<img', $response);
 
 		// The SQL injection payload must not be accepted as a route parameter.
-		self::request('GET', 'liveSearch/usertopic/0/0/0%20OR%201%3D1', array(), false);
+		self::request('GET', 'livesearch/usertopic/0/0/0%20OR%201%3D1', array(), false);
 		$this->assertSame(404, self::$client->getResponse()->getStatus());
 
 		// A numeric author id still works.
-		self::request('GET', 'liveSearch/usertopic/0/0/0', array(), false);
+		self::request('GET', 'livesearch/usertopic/0/0/0', array(), false);
 		$this->assertSame(200, self::$client->getResponse()->getStatus());
 
-		self::request('GET', 'liveSearch/userpost/0/0/0', array(), false);
+		self::request('GET', 'livesearch/userpost/0/0/0', array(), false);
 		$this->assertSame(200, self::$client->getResponse()->getStatus());
 
 		// Other JSON endpoints use the same array format.
-		self::request('GET', 'liveSearch/forum/0/0/0?q=' . rawurlencode('Your'), array(), false);
+		self::request('GET', 'livesearch/forum/0/0/0?q=' . rawurlencode('Your'), array(), false);
 		$this->assertNotEmpty(json_decode(self::get_content(), true));
 
-		self::request('GET', 'liveSearch/user/0/0/0?q=admin', array(), false);
+		self::request('GET', 'livesearch/user/0/0/0?q=admin', array(), false);
 		$this->assertNotEmpty(json_decode(self::get_content(), true));
 
-		self::request('GET', 'liveSearch/group/0/0/0?q=admin', array(), false);
+		self::request('GET', 'livesearch/group/0/0/0?q=admin', array(), false);
 		$this->assertNotEmpty(json_decode(self::get_content(), true));
 	}
 }

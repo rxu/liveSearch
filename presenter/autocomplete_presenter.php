@@ -1,13 +1,13 @@
 <?php
 /**
  *
- * @package liveSearch
+ * @package livesearch
  * @copyright (c) 2014 alg
  * @license http://opensource.org/licenses/gpl-2.0.php GNU General Public License v2
  *
  */
 
-namespace alg\liveSearch\presenter;
+namespace alg\livesearch\presenter;
 
 /**
  * Format autocomplete result rows for the JSON response.

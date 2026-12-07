@@ -8,9 +8,9 @@
  *
  */
 
-namespace alg\liveSearch\tests\unit;
+namespace alg\livesearch\tests\unit;
 
-use alg\liveSearch\service\search_policy;
+use alg\livesearch\service\search_policy;
 
 /**
  * @group unit

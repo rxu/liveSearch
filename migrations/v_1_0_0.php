@@ -1,13 +1,13 @@
 <?php
 /**
 *
-* @package liveSearch
+* @package livesearch
 * @copyright (c) alg
 * @license http://opensource.org/licenses/gpl-license.php GNU Public License
 *
 */
 
-namespace alg\liveSearch\migrations;
+namespace alg\livesearch\migrations;
 
 class v_1_0_0 extends \phpbb\db\migration\migration
 {
@@ -116,17 +116,17 @@ class v_1_0_0 extends \phpbb\db\migration\migration
 			// Remove old ACP modules
 			array('if', array(
 				array('module.exists', array('acp', 'ACP_LIVE_SEARCH', array(
-					'module_basename'	=> '\alg\liveSearch\acp\acp_live_search_module',
+					'module_basename'	=> '\alg\livesearch\acp\acp_live_search_module',
 					'module_langname'	=> 'ACP_LIVE_SEARCH_SETTINGS',
 					'module_mode'		=> 'live_search',
-					'module_auth'		=> 'ext_alg/liveSearch && acl_a_board',
+					'module_auth'		=> 'ext_alg/livesearch && acl_a_board',
 					),
 				)),
 				array('module.remove', array('acp', 'ACP_LIVE_SEARCH', array(
-					'module_basename'	=> '\alg\liveSearch\acp\acp_live_search_module',
+					'module_basename'	=> '\alg\livesearch\acp\acp_live_search_module',
 					'module_langname'	=> 'ACP_LIVE_SEARCH_SETTINGS',
 					'module_mode'		=> 'live_search',
-					'module_auth'		=> 'ext_alg/liveSearch && acl_a_board',
+					'module_auth'		=> 'ext_alg/livesearch && acl_a_board',
 					),
 				)),
 			)),
@@ -135,10 +135,10 @@ class v_1_0_0 extends \phpbb\db\migration\migration
 			array('module.add', array('acp', 'ACP_CAT_DOT_MODS', 'ACP_LIVE_SEARCH')),
 
 			array('module.add', array('acp', 'ACP_LIVE_SEARCH', array(
-					'module_basename'	=> '\alg\liveSearch\acp\acp_live_search_module',
+					'module_basename'	=> '\alg\livesearch\acp\acp_live_search_module',
 					'module_langname'	=> 'ACP_LIVE_SEARCH_SETTINGS',
 					'module_mode'		=> 'live_search',
-					'module_auth'		=> 'ext_alg/liveSearch && acl_a_board',
+					'module_auth'		=> 'ext_alg/livesearch && acl_a_board',
 			))),
 
 		);
@@ -171,17 +171,17 @@ class v_1_0_0 extends \phpbb\db\migration\migration
 
 			array('if', array(
 				array('module.exists', array('acp', 'ACP_LIVE_SEARCH', array(
-					'module_basename'	=> '\alg\liveSearch\acp\acp_live_search_module',
+					'module_basename'	=> '\alg\livesearch\acp\acp_live_search_module',
 					'module_langname'	=> 'ACP_LIVE_SEARCH_SETTINGS',
 					'module_mode'		=> 'live_search',
 					'module_auth'		=> 'ext_alg/live_search && acl_a_board',
 					),
 				)),
 				array('module.remove', array('acp', 'ACP_LIVE_SEARCH', array(
-					'module_basename'	=> '\alg\liveSearch\acp\acp_live_search_module',
+					'module_basename'	=> '\alg\livesearch\acp\acp_live_search_module',
 					'module_langname'	=> 'ACP_LIVE_SEARCH_SETTINGS',
 					'module_mode'		=> 'live_search',
-					'module_auth'		=> 'ext_alg/liveSearch && acl_a_board',
+					'module_auth'		=> 'ext_alg/livesearch && acl_a_board',
 					),
 				)),
 			)),

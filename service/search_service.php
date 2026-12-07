@@ -1,13 +1,13 @@
 <?php
 /**
  *
- * @package liveSearch
+ * @package livesearch
  * @copyright (c) 2014 alg
  * @license http://opensource.org/licenses/gpl-2.0.php GNU General Public License v2
  *
  */
 
-namespace alg\liveSearch\service;
+namespace alg\livesearch\service;
 
 /**
  * Autocomplete search use cases.
@@ -17,10 +17,10 @@ class search_service
 	/** @var search_policy */
 	protected $policy;
 
-	/** @var \alg\liveSearch\repository\search_repository */
+	/** @var \alg\livesearch\repository\search_repository */
 	protected $repository;
 
-	/** @var \alg\liveSearch\presenter\autocomplete_presenter */
+	/** @var \alg\livesearch\presenter\autocomplete_presenter */
 	protected $presenter;
 
 	/** @var \phpbb\event\dispatcher_interface */
@@ -33,12 +33,12 @@ class search_service
 	 * Constructor
 	 *
 	 * @param search_policy										$policy
-	 * @param \alg\liveSearch\repository\search_repository			$repository
-	 * @param \alg\liveSearch\presenter\autocomplete_presenter		$presenter
+	 * @param \alg\livesearch\repository\search_repository			$repository
+	 * @param \alg\livesearch\presenter\autocomplete_presenter		$presenter
 	 * @param \phpbb\event\dispatcher_interface					$dispatcher
 	 * @param \phpbb\user										$user
 	 */
-	public function __construct(search_policy $policy, \alg\liveSearch\repository\search_repository $repository, \alg\liveSearch\presenter\autocomplete_presenter $presenter, \phpbb\event\dispatcher_interface $dispatcher, \phpbb\user $user)
+	public function __construct(search_policy $policy, \alg\livesearch\repository\search_repository $repository, \alg\livesearch\presenter\autocomplete_presenter $presenter, \phpbb\event\dispatcher_interface $dispatcher, \phpbb\user $user)
 	{
 		$this->policy = $policy;
 		$this->repository = $repository;
