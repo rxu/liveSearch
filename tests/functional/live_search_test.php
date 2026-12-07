@@ -54,6 +54,13 @@ class live_search_test extends \phpbb_functional_test_case
 		$this->assertStringContainsString('%3Cimg', $response);
 		$this->assertStringNotContainsString('<img', $response);
 
+		// Topic search is case-insensitive.
+		$this->create_topic(2, 'Posts merging', 'Live search case test.');
+		self::request('GET', 'livesearch/topic/0/0/0?q=posts', array(), false);
+		$data = json_decode(self::get_content(), true);
+		$this->assertNotEmpty($data);
+		$this->assertSame('Posts merging', $data[0][0]);
+
 		// The SQL injection payload must not be accepted as a route parameter.
 		self::request('GET', 'livesearch/usertopic/0/0/0%20OR%201%3D1', array(), false);
 		$this->assertSame(404, self::$client->getResponse()->getStatus());
