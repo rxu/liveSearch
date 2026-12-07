@@ -20,6 +20,24 @@ class acp_test extends \phpbb_functional_test_case
 		return array('alg/livesearch');
 	}
 
+	/**
+	 * Functional test classes share the installed board, so the settings
+	 * changed by this test have to be restored for the following tests.
+	 */
+	protected function tearDown(): void
+	{
+		$db = $this->get_db();
+		$db->sql_query('UPDATE ' . CONFIG_TABLE . "
+			SET config_value = ''
+			WHERE config_name = 'live_search_exclude_forums'");
+		$db->sql_query('UPDATE ' . CONFIG_TABLE . "
+			SET config_value = 1
+			WHERE config_name = 'live_search_min_num_symblols_forum'");
+		$this->purge_cache();
+
+		parent::tearDown();
+	}
+
 	public function test_acp_module()
 	{
 		$this->login();
