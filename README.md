@@ -1,6 +1,6 @@
 
 Live Search (as in Google)
-[![Build Status](https://travis-ci.org/alg5/liveSearch.svg?branch=dev_3.2.x)](https://travis-ci.org/alg5/liveSearch)
+[![Tests](https://github.com/rxu/liveSearch/actions/workflows/tests.yml/badge.svg)](https://github.com/rxu/liveSearch/actions/workflows/tests.yml)
 
 The extension allows to navigate quikly to the forum/topic/user by typing a part of the name:
 1. Quick search for forums shows all the forums in the board that contain the entered text
