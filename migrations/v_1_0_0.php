@@ -103,12 +103,15 @@ class v_1_0_0 extends \phpbb\db\migration\migration
 			array('config.add', array('live_search_exclude_forums', '')),
 
 			// Remove old ACP modules
-			array('module.remove', array('acp', 'ACP_LIVE_SEARCH', array(
-					'module_basename'	=> '\alg\livesearch\acp\acp_live_search_module',
-					'module_langname'	=> 'ACP_LIVE_SEARCH_SETTINGS',
-					'module_mode'		=> 'live_search',
-					'module_auth'		=> 'ext_alg/livesearch && acl_a_board',
-			))),
+			array('if', array(
+				array('module.exists', array('acp', 'ACP_LIVE_SEARCH', 'ACP_LIVE_SEARCH_SETTINGS')),
+				array('module.remove', array('acp', 'ACP_LIVE_SEARCH', array(
+						'module_basename'	=> '\alg\livesearch\acp\acp_live_search_module',
+						'module_langname'	=> 'ACP_LIVE_SEARCH_SETTINGS',
+						'module_mode'		=> 'live_search',
+						'module_auth'		=> 'ext_alg/livesearch && acl_a_board',
+				))),
+			)),
 
 			// Add ACP modules
 			array('module.add', array('acp', 'ACP_CAT_DOT_MODS', 'ACP_LIVE_SEARCH')),
