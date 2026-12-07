@@ -155,4 +155,19 @@ class live_search_test extends \phpbb_functional_test_case
 		self::request('GET', 'livesearch/forum/0/0/0?q=' . rawurlencode($forum_name), array(), false);
 		$this->assertNotEmpty(json_decode(self::get_content(), true));
 	}
+
+	public function test_user_topics_page_is_rendered()
+	{
+		$this->login();
+
+		$topic_title = 'Live search user topics ' . uniqid();
+		$this->create_topic(2, $topic_title, 'User topics page body.');
+
+		self::request('GET', 'livesearch/usertopic/0/0/2', array(), false);
+		$this->assertSame(200, self::$client->getResponse()->getStatus());
+
+		$content = self::get_content();
+		$this->assertStringContainsString($topic_title, $content);
+		$this->assertStringNotContainsString('FOUND_SEARCH_MATCHES', $content);
+	}
 }
