@@ -78,6 +78,8 @@ class user_content_service
 		$author_id = (int) $author_id;
 		$start = max(0, (int) $start);
 
+		$this->user->add_lang(array('search', 'viewtopic'));
+
 		$excluded_forum_ids = $this->policy->get_author_excluded_forum_ids();
 		$subforum_ids = $forum_id ? $this->repository->get_subforum_ids($forum_id) : array();
 
@@ -185,6 +187,8 @@ class user_content_service
 		$topic_id = (int) $topic_id;
 		$author_id = (int) $author_id;
 		$start = max(0, (int) $start);
+
+		$this->user->add_lang('search');
 
 		$excluded_forum_ids = $this->policy->get_author_excluded_forum_ids();
 		$subforum_ids = $forum_id ? $this->repository->get_subforum_ids($forum_id) : array();
