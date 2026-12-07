@@ -13,19 +13,80 @@ services:
             - '@request'
         tags:
             - { name: event.listener }
-    alg.liveSearch.liveSearch_ajax_handler:
-        class: alg\liveSearch\controller\livesearch_ajax_handler
+
+    alg.liveSearch.search_policy:
+        class: alg\liveSearch\service\search_policy
         arguments:
             - '@config'
-            - '@dbal.conn'
             - '@auth'
-            - '@template'
             - '@user'
-            - '@cache'
-            - '%core.root_path%'
-            - '%core.php_ext%'
-            - '@request'
-            - '@pagination'
+
+    alg.liveSearch.search_repository:
+        class: alg\liveSearch\repository\search_repository
+        arguments:
+            - '@dbal.conn'
             - '@content.visibility'
             - '@dispatcher'
             - '%tables.groups%'
+
+    alg.liveSearch.user_content_repository:
+        class: alg\liveSearch\repository\user_content_repository
+        arguments:
+            - '@dbal.conn'
+            - '@content.visibility'
+            - '@dispatcher'
+
+    alg.liveSearch.autocomplete_presenter:
+        class: alg\liveSearch\presenter\autocomplete_presenter
+        arguments:
+            - '@config'
+            - '@auth'
+            - '@user'
+            - '%core.root_path%'
+            - '%core.php_ext%'
+
+    alg.liveSearch.user_content_presenter:
+        class: alg\liveSearch\presenter\user_content_presenter
+        arguments:
+            - '@config'
+            - '@auth'
+            - '@user'
+            - '@cache'
+            - '@content.visibility'
+            - '@dispatcher'
+            - '%core.root_path%'
+            - '%core.php_ext%'
+
+    alg.liveSearch.search_service:
+        class: alg\liveSearch\service\search_service
+        arguments:
+            - '@alg.liveSearch.search_policy'
+            - '@alg.liveSearch.search_repository'
+            - '@alg.liveSearch.autocomplete_presenter'
+            - '@dispatcher'
+            - '@user'
+
+    alg.liveSearch.user_content_service:
+        class: alg\liveSearch\service\user_content_service
+        arguments:
+            - '@alg.liveSearch.search_policy'
+            - '@alg.liveSearch.user_content_repository'
+            - '@alg.liveSearch.user_content_presenter'
+            - '@config'
+            - '@user'
+            - '@pagination'
+            - '@controller.helper'
+            - '@dispatcher'
+
+    alg.liveSearch.liveSearch_ajax_handler:
+        class: alg\liveSearch\controller\livesearch_ajax_handler
+        arguments:
+            - '@alg.liveSearch.search_policy'
+            - '@alg.liveSearch.search_service'
+            - '@alg.liveSearch.user_content_service'
+            - '@template'
+            - '@user'
+            - '@request'
+            - '@pagination'
+            - '%core.root_path%'
+            - '%core.php_ext%'

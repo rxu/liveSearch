@@ -60,5 +60,18 @@ class live_search_test extends \phpbb_functional_test_case
 		// A numeric author id still works.
 		self::request('GET', 'liveSearch/usertopic/0/0/0', array(), false);
 		$this->assertSame(200, self::$client->getResponse()->getStatus());
+
+		self::request('GET', 'liveSearch/userpost/0/0/0', array(), false);
+		$this->assertSame(200, self::$client->getResponse()->getStatus());
+
+		// Other JSON endpoints use the same array format.
+		self::request('GET', 'liveSearch/forum/0/0/0?q=' . rawurlencode('Your'), array(), false);
+		$this->assertNotEmpty(json_decode(self::get_content(), true));
+
+		self::request('GET', 'liveSearch/user/0/0/0?q=admin', array(), false);
+		$this->assertNotEmpty(json_decode(self::get_content(), true));
+
+		self::request('GET', 'liveSearch/group/0/0/0?q=admin', array(), false);
+		$this->assertNotEmpty(json_decode(self::get_content(), true));
 	}
 }
