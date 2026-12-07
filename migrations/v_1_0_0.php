@@ -16,11 +16,6 @@ class v_1_0_0 extends \phpbb\db\migration\migration
 	const OFF = 0;
 	const ON = 1;
 
-	public function effectively_installed()
-	{
-		return isset($this->config['live_search']) && version_compare($this->config['live_search'], '1.0.*', '>=');
-	}
-
 	static public function depends_on()
 	{
 			return array('\phpbb\db\migration\data\v310\dev');
@@ -77,10 +72,6 @@ class v_1_0_0 extends \phpbb\db\migration\migration
 				array('config.remove', array('live_search_show_for_guest')),
 			)),
 			array('if', array(
-				(isset($this->config['live_search'])),
-				array('config.remove', array('live_search')),
-			)),
-			array('if', array(
 				(isset($this->config['live_search_allow_live_searches'])),
 				array('config.remove', array('live_search_allow_live_searches')),
 			)),
@@ -110,26 +101,14 @@ class v_1_0_0 extends \phpbb\db\migration\migration
 			array('config.add', array('live_search_show_for_guest', v_1_0_0::ON)),
 			array('config.add', array('live_search_use_eye_button', v_1_0_0::ON)),
 			array('config.add', array('live_search_exclude_forums', '')),
-			// Current version
-			array('config.add', array('live_search', '1.0.*')),
 
 			// Remove old ACP modules
-			array('if', array(
-				array('module.exists', array('acp', 'ACP_LIVE_SEARCH', array(
+			array('module.remove', array('acp', 'ACP_LIVE_SEARCH', array(
 					'module_basename'	=> '\alg\livesearch\acp\acp_live_search_module',
 					'module_langname'	=> 'ACP_LIVE_SEARCH_SETTINGS',
 					'module_mode'		=> 'live_search',
 					'module_auth'		=> 'ext_alg/livesearch && acl_a_board',
-					),
-				)),
-				array('module.remove', array('acp', 'ACP_LIVE_SEARCH', array(
-					'module_basename'	=> '\alg\livesearch\acp\acp_live_search_module',
-					'module_langname'	=> 'ACP_LIVE_SEARCH_SETTINGS',
-					'module_mode'		=> 'live_search',
-					'module_auth'		=> 'ext_alg/livesearch && acl_a_board',
-					),
-				)),
-			)),
+			))),
 
 			// Add ACP modules
 			array('module.add', array('acp', 'ACP_CAT_DOT_MODS', 'ACP_LIVE_SEARCH')),
@@ -164,27 +143,14 @@ class v_1_0_0 extends \phpbb\db\migration\migration
 			array('config.remove', array('live_search_use_eye_button')),
 			array('config.remove', array('live_search_exclude_forums')),
 			array('config.remove', array('live_search_allow_live_searches')),
-			// Current version
-			array('config.remove', array('live_search')),
 
 			// remove from ACP modules
-
-			array('if', array(
-				array('module.exists', array('acp', 'ACP_LIVE_SEARCH', array(
-					'module_basename'	=> '\alg\livesearch\acp\acp_live_search_module',
-					'module_langname'	=> 'ACP_LIVE_SEARCH_SETTINGS',
-					'module_mode'		=> 'live_search',
-					'module_auth'		=> 'ext_alg/live_search && acl_a_board',
-					),
-				)),
-				array('module.remove', array('acp', 'ACP_LIVE_SEARCH', array(
+			array('module.remove', array('acp', 'ACP_LIVE_SEARCH', array(
 					'module_basename'	=> '\alg\livesearch\acp\acp_live_search_module',
 					'module_langname'	=> 'ACP_LIVE_SEARCH_SETTINGS',
 					'module_mode'		=> 'live_search',
 					'module_auth'		=> 'ext_alg/livesearch && acl_a_board',
-					),
-				)),
-			)),
+			))),
 
 			array('module.remove', array('acp', 'ACP_CAT_DOT_MODS', 'ACP_LIVE_SEARCH')),
 

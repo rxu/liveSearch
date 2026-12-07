@@ -9,33 +9,22 @@
 
 namespace alg\livesearch\migrations;
 
+/**
+* This migration only stored the extension version in a config, which is
+* obsolete now. The file is kept to preserve the migration chain of
+* existing installations.
+*/
 class v_3_0 extends \phpbb\db\migration\migration
 {
 	/**
-	* Assign migration file dependencies for this migration
+	* Assign migration file dependencies
 	*
 	* @return array Array of migration files
 	* @static
 	* @access public
 	*/
-	public function effectively_installed()
-	{
-		return isset($this->config['live_search']) && version_compare($this->config['live_search'], '3.0.*', '>=');
-	}
 	static public function depends_on()
 	{
 		return array('\alg\livesearch\migrations\v_2_2');
-	}
-
-	public function update_data()
-	{
-		return array(
-			// Add new configs
-			array('config.add', array('live_search', '3.0.*')),
-		);
-	}
-	public function revert_data()
-	{
-		return array();
 	}
 }

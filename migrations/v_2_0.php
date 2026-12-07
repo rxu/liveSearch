@@ -45,8 +45,6 @@ class v_2_0 extends \phpbb\db\migration\migration
 			array('config.add', array('live_search_min_num_symblols_acp_group', v_2_0::MIN_CHARS)),
 			array('config.add', array('live_search_max_items_to_show_acp', v_2_0::MAX_ITEMS_TO_SHOW)),
 			array('config.add', array('live_search_max_items_to_show_acp', v_2_0::MAX_ITEMS_TO_SHOW)),
-			// Current version
-			//array('config.add', array('live_search', '2.0.*')),
 		);
 	}
 	public function revert_data()
@@ -59,9 +57,6 @@ class v_2_0 extends \phpbb\db\migration\migration
 			array('config.remove', array('live_search_min_num_symblols_acp_forum')),
 			array('config.remove', array('live_search_min_num_symblols_acp_group')),
 			array('config.remove', array('live_search_max_items_to_show_acp')),
-			// Current version
-			//array('config.remove', array('live_search')),
-
 		);
 	}
 }
