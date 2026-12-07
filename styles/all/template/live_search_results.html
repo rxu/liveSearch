@@ -99,7 +99,7 @@
 													{% elseif pagination.S_IS_CURRENT  %}<li class="active"><span>{{ pagination.PAGE_NUMBER }}</span></li>
 													{% elseif pagination.S_IS_ELLIPSIS  %}<li class="ellipsis"><span>{{ lang('ELLIPSIS') }}</span></li>
 													{% elseif pagination.S_IS_NEXT  %}
-													{% else %}<li><a class="button" href="{{ result.pagination.PAGE_URL }}">{{ result.pagination.PAGE_NUMBER }}</a></li>
+													{% else %}<li><a class="button" href="{{ pagination.PAGE_URL }}">{{ pagination.PAGE_NUMBER }}</a></li>
 													{% endif %}
 												{% endfor %}
 											</ul>
@@ -107,24 +107,24 @@
 										{% endif %}
 										{% EVENT topiclist_row_append %}
 									</div>
-								</dt>				
+								</dt>
 								<dd class="posts">{{ result.TOPIC_REPLIES }} <dfn>{{ lang('REPLIES') }}</dfn></dd>
 								<dd class="views">{{ result.TOPIC_VIEWS }} <dfn>{{ lang('VIEWS') }}</dfn></dd>
 								<dd class="lastpost">
 									<span><dfn>{{ lang('LAST_POST') }} </dfn>{{ lang('POST_BY_AUTHOR') }} {{ result.LAST_POST_AUTHOR_FULL }}
 										{% if not S_IS_BOT %}
-										<a href="{{ searchresults.U_LAST_POST }}" title="{{ lang('GOTO_LAST_POST') }}">
+										<a href="{{ result.U_LAST_POST }}" title="{{ lang('GOTO_LAST_POST') }}">
 											<i class="icon fa-external-link-square fa-fw icon-lightgray icon-md" aria-hidden="true"></i><span class="sr-only">{{ VIEW_LATEST_POST }}</span>
 										</a>
 										{% endif %}
 										<br />{{ result.LAST_POST_TIME }}
 									</span>
-								</dd>   
+								</dd>
 							</dl>
 						</li>
 						{% EVENT search_results_topic_after %}
 					{% endfor %}
-					{# <!-- END livesearchresults --> #}		
+					{# <!-- END livesearchresults --> #}
 				</ul>
 			</div>
 		</div>
@@ -200,8 +200,8 @@
 	<div class="pagination">
 		{{ SEARCH_MATCHES }}
 		{% if pagination %}
-			{% include 'pagination.html' %} 
-		{% else %} 
+			{% include 'pagination.html' %}
+		{% else %}
 			 &bull; {{ PAGE_NUMBER }}
 		{% endif %}
 	</div>

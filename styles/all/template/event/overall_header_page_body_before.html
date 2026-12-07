@@ -1,11 +1,14 @@
- {% if S_LIVE_SEARCH %} 
+ {% if S_LIVE_SEARCH %}
+ {% if LIVE_SEARCH_USE_EYE_BUTTON %}
+ <button type="button" id="livesearch-eye" class="livesearch-eye" aria-controls="livesearch" aria-pressed="true" title="{{ lang('LIVE_SEARCH_EYE_BUTTON_CLOSE_T') }}" aria-label="{{ lang('LIVE_SEARCH_EYE_BUTTON_CLOSE_T') }}"></button>
+ {% endif %}
  <div id='livesearch_btn' class='livesearch-btn'>{{ lang('LIVE_SEARCH_CAPTION') }}</div>
     <div id='livesearch'  class='livesearch'>
 	<span  class="livesearch-btn-close"  title='{{ lang('CLOSE_WINDOW') }}'>
 		<i class="icon fa-times fa-fw"></i>
 	</span>
-	  
-	  {% if LIVE_SEARCH_ON_OFF_FORUM %} 
+
+	  {% if LIVE_SEARCH_ON_OFF_FORUM %}
         <label for="forum-live-search">{{ lang('LIVE_SEARCH_FORUM') }}{{ lang('COLON') }}</label>
         <input  class="inputbox search tiny forum-live-search" type=search placeholder="{{ lang('LIVE_SEARCH_FORUM_TXT') }}"  title="{{ lang('LIVE_SEARCH_FORUM_T') }}" />
       {% endif %}
@@ -14,16 +17,16 @@
         <input class="inputbox search tiny topic-live-search" type=search placeholder="{{ lang('LIVE_SEARCH_TXT') }}"  title="{{ lang('LIVE_SEARCH_T') }}" />
       {% endif %}
 
-      {% if LIVE_SEARCH_ON_OFF_USER %} 
+      {% if LIVE_SEARCH_ON_OFF_USER %}
         <label for="user-live-search" >{{ lang('LIVE_SEARCH_USER') }}{{ lang('COLON') }}</label>
-        <input class="inputbox search tiny user-live-search" type=search placeholder="{{ lang('LIVESEARCH_USER_TXT') }}"  title="{{ lang('LIVESEARCH_USER_T') }}" autocomplete="off" /> 
+        <input class="inputbox search tiny user-live-search" type=search placeholder="{{ lang('LIVESEARCH_USER_TXT') }}"  title="{{ lang('LIVESEARCH_USER_T') }}" autocomplete="off" />
         <div  class="user-handle dropdown hidden" >
 		<div class="pointer">
             <div class="pointer-inner">
         </div>
     </div>
     <div class="dropdown-contents contact-icons ls-contacts"></div>
-  
+
     <ul class="dropdown-contents ls-contact-menu" role="menu" >
         <li>{{ lang('LIVE_SEARCH_TOPICS_BY_USER') }}
             <ul>
@@ -67,7 +70,7 @@
 	</div>
    {% endif %}
 
-  
+
 
 </div>
 {% endif %}

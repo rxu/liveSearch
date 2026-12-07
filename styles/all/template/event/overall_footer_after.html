@@ -53,16 +53,8 @@
 		//alert(MCP_TOPIC_MOVE);
 	</script>
 	{% INCLUDEJS '@alg_liveSearch/jquery.autocomplete.js' %}
-	{% INCLUDECSS '@alg_liveSearch/jquery.autocomplete.css' %}
 	{% INCLUDEJS '@alg_liveSearch/hoverIntent.minified.js' %}
-	{#  INCLUDEJS @alg_liveSearch/jquery.autocomplete.js > #}
-	{#  INCLUDEJS @alg_liveSearch/hoverIntent.minified.js --> #}
-	{% if LIVE_SEARCH_USE_EYE_BUTTON %}
-		{% INCLUDEJS '@alg_liveSearch/../jquery.eye/jquery.eye.js' %}
-		{%  INCLUDECSS '@alg_liveSearch/../jquery.eye/jquery.eye.css' %}
-	{% endif %}
 	{% INCLUDEJS '@alg_liveSearch/live_search.js' %}
-	{% INCLUDECSS '@alg_liveSearch/live_search.css' %}
 {% endif %}
 
- 
+

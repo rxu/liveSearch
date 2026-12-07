@@ -24,8 +24,7 @@ class acp_live_search_module
 
 		$this->tpl_name = 'acp_live_search';
 		$this->page_title = 'ACP_LIVE_SEARCH_SETTINGS';
-		$action	= $request->variable('action', '');
-		$submit = (isset($_POST['submit'])) ? true : false;
+		$submit = $request->is_set_post('submit');
 
 		$form_key = 'acp_live_search';
 		add_form_key($form_key);
@@ -57,6 +56,8 @@ class acp_live_search_module
 			$live_search_topic_link_type = $request->variable('live_search_topic_link_type', 1);
 			$live_search_use_eye_button = $request->variable('live_search_use_eye_button', 1);
 			$live_search_exclude_forums = $request->variable('live_search_exclude_forums', '');
+			$exclude_forums = array_filter(array_map('intval', explode(',', $live_search_exclude_forums)));
+			$live_search_exclude_forums = implode(',', array_unique($exclude_forums));
 
 			$config->set('live_search_on_off_forum', $live_search_on_off_forum);
 			$config->set('live_search_on_off_topic', $live_search_on_off_topic);
@@ -75,39 +76,39 @@ class acp_live_search_module
 
 			if ($live_search_on_off_forum)
 			{
-				$live_search_min_num_symblols_forum= $request->variable('live_search_min_num_symblols_forum', 5);
-				$live_search_max_items_to_show_forum= $request->variable('live_search_max_items_to_show_forum', 20);
+				$live_search_min_num_symblols_forum = max(1, (int) $request->variable('live_search_min_num_symblols_forum', 5));
+				$live_search_max_items_to_show_forum = max(1, (int) $request->variable('live_search_max_items_to_show_forum', 20));
 				$config->set('live_search_min_num_symblols_forum', $live_search_min_num_symblols_forum);
 				$config->set('live_search_max_items_to_show_forum', $live_search_max_items_to_show_forum);
 			}
 			if ($live_search_on_off_topic)
 			{
-				$live_search_min_num_symblols_topic= $request->variable('live_search_min_num_symblols_topic', 5);
-				$live_search_max_items_to_show_topic= $request->variable('live_search_max_items_to_show_topic', 20);
+				$live_search_min_num_symblols_topic = max(1, (int) $request->variable('live_search_min_num_symblols_topic', 5));
+				$live_search_max_items_to_show_topic = max(1, (int) $request->variable('live_search_max_items_to_show_topic', 20));
 				$config->set('live_search_min_num_symblols_topic', $live_search_min_num_symblols_topic);
 				$config->set('live_search_max_items_to_show_topic', $live_search_max_items_to_show_topic);
 			}
 			if ($live_search_on_off_user)
 			{
-				$live_search_min_num_symblols_user= $request->variable('live_search_min_num_symblols_user', 5);
-				$live_search_max_items_to_show_user= $request->variable('live_search_max_items_to_show_user', 20);
+				$live_search_min_num_symblols_user = max(1, (int) $request->variable('live_search_min_num_symblols_user', 5));
+				$live_search_max_items_to_show_user = max(1, (int) $request->variable('live_search_max_items_to_show_user', 20));
 				$config->set('live_search_min_num_symblols_user', $live_search_min_num_symblols_user);
 				$config->set('live_search_max_items_to_show_user', $live_search_max_items_to_show_user);
 			}
 
 			if ($live_search_on_off_similartopic)
 			{
-				$live_search_min_num_symblols_similartopic= $request->variable('live_search_min_num_symblols_similartopic', 5);
-				$live_search_max_items_to_show_similartopic= $request->variable('live_search_max_items_to_show_similartopic', 20);
+				$live_search_min_num_symblols_similartopic = max(1, (int) $request->variable('live_search_min_num_symblols_similartopic', 5));
+				$live_search_max_items_to_show_similartopic = max(1, (int) $request->variable('live_search_max_items_to_show_similartopic', 20));
 				$config->set('live_search_min_num_symblols_similartopic', $live_search_min_num_symblols_similartopic);
 				$config->set('live_search_max_items_to_show_similartopic', $live_search_max_items_to_show_similartopic);
 			}
 			if ($live_search_on_off_acp)
 			{
-				$live_search_min_num_symblols_acp_user= $request->variable('live_search_min_num_symblols_acp_user', 1);
-				$live_search_min_num_symblols_acp_forum= $request->variable('live_search_min_num_symblols_acp_forum', 1);
-				$live_search_min_num_symblols_acp_group= $request->variable('live_search_min_num_symblols_acp_group', 1);
-				$live_search_max_items_to_show_acp= $request->variable('live_search_max_items_to_show_acp', 20);
+				$live_search_min_num_symblols_acp_user = max(1, (int) $request->variable('live_search_min_num_symblols_acp_user', 1));
+				$live_search_min_num_symblols_acp_forum = max(1, (int) $request->variable('live_search_min_num_symblols_acp_forum', 1));
+				$live_search_min_num_symblols_acp_group = max(1, (int) $request->variable('live_search_min_num_symblols_acp_group', 1));
+				$live_search_max_items_to_show_acp = max(1, (int) $request->variable('live_search_max_items_to_show_acp', 20));
 				$config->set('live_search_min_num_symblols_acp_user', $live_search_min_num_symblols_acp_user);
 				$config->set('live_search_min_num_symblols_acp_forum', $live_search_min_num_symblols_acp_forum);
 				$config->set('live_search_min_num_symblols_acp_group', $live_search_min_num_symblols_acp_group);
@@ -115,10 +116,10 @@ class acp_live_search_module
 			}
 			if ($live_search_on_off_mcp)
 			{
-				$live_search_min_num_symblols_mcp_user= $request->variable('live_search_min_num_symblols_mcp_user', 1);
-				$live_search_min_num_symblols_mcp_forum= $request->variable('live_search_min_num_symblols_mcp_forum', 1);
-				$live_search_min_num_symblols_mcp_group= $request->variable('live_search_min_num_symblols_mcp_group', 1);
-				$live_search_max_items_to_show_mcp= $request->variable('live_search_max_items_to_show_mcp', 20);
+				$live_search_min_num_symblols_mcp_user = max(1, (int) $request->variable('live_search_min_num_symblols_mcp_user', 1));
+				$live_search_min_num_symblols_mcp_forum = max(1, (int) $request->variable('live_search_min_num_symblols_mcp_forum', 1));
+				$live_search_min_num_symblols_mcp_group = max(1, (int) $request->variable('live_search_min_num_symblols_mcp_group', 1));
+				$live_search_max_items_to_show_mcp = max(1, (int) $request->variable('live_search_max_items_to_show_mcp', 20));
 				$config->set('live_search_min_num_symblols_mcp_user', $live_search_min_num_symblols_mcp_user);
 				$config->set('live_search_min_num_symblols_mcp_forum', $live_search_min_num_symblols_mcp_forum);
 				$config->set('live_search_min_num_symblols_mcp_group', $live_search_min_num_symblols_mcp_group);

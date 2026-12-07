@@ -1,0 +1,69 @@
+<?php
+/**
+ *
+ * Live Search extension. An extension for the phpBB Forum Software package.
+ *
+ * @copyright (c) 2026, alg
+ * @license GNU General Public License, version 2 (GPL-2.0)
+ *
+ */
+
+namespace alg\liveSearch\tests\unit;
+
+/**
+ * @group unit
+ */
+class security_test extends \phpbb_test_case
+{
+	/**
+	* @return string
+	*/
+	protected function get_ext_path()
+	{
+		return dirname(dirname(__DIR__));
+	}
+
+	public function test_autocomplete_does_not_decode_percent_sequences()
+	{
+		$js = file_get_contents($this->get_ext_path() . '/styles/all/template/jquery.autocomplete.js');
+
+		$this->assertStringNotContainsString('unescape(', $js);
+		$this->assertStringNotContainsString('console.log(', $js);
+	}
+
+	public function test_live_search_js_has_no_prototype_patch_or_debug_output()
+	{
+		$js = file_get_contents($this->get_ext_path() . '/styles/all/template/live_search.js');
+
+		$this->assertStringNotContainsString('Array.prototype.clone', $js);
+		$this->assertStringNotContainsString('console.log(', $js);
+	}
+
+	public function test_route_parameters_are_numeric()
+	{
+		$routing = file_get_contents($this->get_ext_path() . '/config/routing.yml');
+
+		$this->assertRegExp('/forum:\s*\\\\d\+/', $routing);
+		$this->assertRegExp('/topic:\s*\\\\d\+/', $routing);
+		$this->assertRegExp('/user:\s*\\\\d\+/', $routing);
+	}
+
+	public function test_mcp_template_events_match_phpbb_core()
+	{
+		$event_dir = $this->get_ext_path() . '/styles/all/template/event';
+
+		$this->assertFileExists($event_dir . '/mcp_topic_options_after.html');
+		$this->assertFileExists($event_dir . '/mcp_move_destination_forum_after.html');
+		$this->assertFileExists($event_dir . '/mcp_ban_fields_after.html');
+
+		$this->assertFileNotExists($event_dir . '/mcp_find_topic_options_append.html');
+		$this->assertFileNotExists($event_dir . '/mcp_find_forum_options_append.html');
+		$this->assertFileNotExists($event_dir . '/mcp_move_destination_forum_append.html');
+		$this->assertFileNotExists($event_dir . '/mcp_ban_username_prepend.html');
+	}
+
+	public function test_eye_plugin_assets_are_removed()
+	{
+		$this->assertDirectoryNotExists($this->get_ext_path() . '/styles/all/jquery.eye');
+	}
+}

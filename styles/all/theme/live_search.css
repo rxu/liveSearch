@@ -24,7 +24,7 @@
 	background-color: white;
 	position: fixed;
 	line-height:normal;
-	
+
 	cursor:pointer;
 	font-weight: bold;
 	height: 16px;
@@ -39,10 +39,10 @@
 	padding: 3px 10px;
 }
 
-.livesearch-btn-close 
+.livesearch-btn-close
 {
-    float:right; 
-    padding:2px 3px; 
+    float:right;
+    padding:2px 3px;
     cursor:pointer ;
 }
 
@@ -56,14 +56,14 @@
 	width: 140px;
 }
 
-.user-handle .pointer 
+.user-handle .pointer
 {
-    left: auto; 
+    left: auto;
     right: 10px;
 }
 
 .phpbb_vk-icon {
-	
+
   background: url("./images/vk.png") no-repeat scroll 0 0 rgba(0, 0, 0, 0);
   cursor: pointer;
   height: 16px;
@@ -74,7 +74,7 @@
 
 .livesearch-disable {
 	opacity:0.3;
-    filter:alpha(opacity=30); 
+    filter:alpha(opacity=30);
 }
 .ls-contacts
 {
@@ -82,32 +82,54 @@
 }
 .ls-contact-menu
 {
-	margin-left: 0px; 
-	left: 0px; 
-	max-width: 1281px; 
+	margin-left: 0px;
+	left: 0px;
+	max-width: 1281px;
 }
 /*@media only screen and (max-width: 700px)
-, only screen and (max-device-width: 700px) 
+, only screen and (max-device-width: 700px)
 {
     #leavesearch_btn
 	{
 		display:none;
     }
 }*/
-@media 
+@media
 only screen and (max-width: 760px),
-(min-device-width: 768px) and (max-device-width: 1024px)  
+(min-device-width: 768px) and (max-device-width: 1024px)
 {   .livesearch
     {
         height:auto;
         /*background-color:Green;*/
     }
-    .livesearch label 
+    .livesearch label
     {
 	    display:block;
     }
-    .livesearch input 
+    .livesearch input
     {
 	    width:140px;
     }
+}
+
+/* Quick search visibility toggle */
+.livesearch-eye {
+	position: fixed;
+	top: 24px;
+	right: 8px;
+	width: 14px;
+	height: 14px;
+	padding: 0;
+	border: 0;
+	background: transparent url("./images/show-hide.png") no-repeat 0 14px;
+	cursor: pointer;
+	z-index: 12;
+}
+.livesearch-eye.livesearch-eye-closed {
+	background-position: 0 0;
+}
+@media only screen and (max-width: 760px) {
+	.livesearch-eye {
+		right: 2px;
+	}
 }

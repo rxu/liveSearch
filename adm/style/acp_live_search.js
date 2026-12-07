@@ -38,7 +38,7 @@
             });
 
             if (S_LIVESEARCH_ACP)
-            {   
+            {
                 initAcpLiveSearch();
             }
 
@@ -151,7 +151,7 @@
                var elem = $("#usersearch_ls");
                 var txtarea = $('#username');
                 user_search(elem, txtarea);
-                
+
                 elem = $("#groupsearch_ls");
                 group_search(elem, enmGrpAction.FORUM_LOCAL);
 
@@ -249,7 +249,13 @@
 
 
     function hilight(value, term) {
-        return value.replace(new RegExp("(?![^&;]+;)(?!<[^<>]*)(" + term.replace(/([\^\$\(\)\[\]\{\}\*\.\+\?\|\\])/gi, "\\$1") + ")(?![^<>]*>)(?![^&;]+;)", "gi"), "<strong>$1</strong>");
+        value = String(value || '');
+        term = String(term || '');
+        if (term === '') {
+            return value;
+        }
+        var pattern = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        return value.replace(new RegExp('(' + pattern + ')', 'gi'), '<strong>$1</strong>');
     }
 
 
@@ -265,7 +271,7 @@
         var new_val = $.trim( $(txtarea).val());
         if (new_val.indexOf(user) <0)
         {
-            if (new_val != ''  ) 
+            if (new_val != ''  )
                 new_val = new_val + '\n';
             new_val = new_val + item.value;
         }
@@ -289,8 +295,8 @@
                     onItemSelect: function (item) {
                     select_combo(item, cbo);
                     },
-    
-                });    
+
+                });
     }
 
     function user_search(elem, txtarea)
@@ -311,9 +317,9 @@
                 if(txtarea !=null)
                     add_user_to_textarea(item, txtarea);
             },
-    
+
         });
-    
+
     }
 
     function group_search(elem, grpAction)
@@ -333,9 +339,9 @@
             onItemSelect: function (item) {
                     group_action(item, grpAction);
             },
-    
+
         });
-   
+
     }
     function group_action(item, grpAction)
     {

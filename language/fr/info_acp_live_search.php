@@ -42,6 +42,7 @@ if (empty($lang) || !is_array($lang))
 $lang = array_merge($lang, array(
 	'ACP_LIVE_SEARCH'		=> 'Recherche rapide',
 	'ACP_LIVE_SEARCH_SETTINGS'				=> 'Paramètres',
+	'LOG_CONFIG_LIVE_SEARCH'				=> 'Quick search settings updated',
 	'ACP_LIVE_SEARCH_SETTINGS_FORUMS'				=> 'Recherche rapide de forums',
 	'ACP_LIVE_SEARCH_SETTINGS_TOPICS'				=> 'Recherche rapide de sujets',
 	'ACP_LIVE_SEARCH_SETTINGS_SIMILARTOPICS'				=> 'Recherche rapide de sujets similaires',
