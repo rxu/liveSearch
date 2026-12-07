@@ -29,8 +29,14 @@ class acp_test extends \phpbb_functional_test_case
 		$form = $crawler->selectButton('Submit')->form();
 		$values = $form->getValues();
 		$values['live_search_min_num_symblols_forum'] = 5;
+		$values['live_search_exclude_forums'] = array(1, 2);
 		$form->setValues($values);
 		$crawler = self::submit($form);
 		$this->assertStringContainsString($this->lang('CONFIG_UPDATED'), $crawler->filter('.successbox')->text());
+
+		$db = $this->get_db();
+		$result = $db->sql_query('SELECT config_value FROM ' . CONFIG_TABLE . " WHERE config_name = 'live_search_exclude_forums'");
+		$this->assertSame('1,2', $db->sql_fetchfield('config_value'));
+		$db->sql_freeresult($result);
 	}
 }

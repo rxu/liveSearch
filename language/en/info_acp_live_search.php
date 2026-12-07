@@ -49,7 +49,7 @@ $lang = array_merge($lang, array(
 	'LIVE_SEARCH_MAX_ITEMS_TO_SHOW'				=> 'Number of results',
 	'LIVE_SEARCH_MAX_ITEMS_TO_SHOW_EXPLAIN'				=> 'Limits the result number that is shown in the dropdown list. The recommended value is 20.',
 	'LIVE_SEARCH_EXCLUDE_FORUMS'		=> 'Forums that are excluded from the live search',
-	'LIVE_SEARCH_EXCLUDE_FORUMS_EXPLAIN'		=> 'List of ID forums separated by a comma.',
+	'LIVE_SEARCH_EXCLUDE_FORUMS_EXPLAIN'		=> 'Select the forums to exclude from the live search. Use Ctrl/Cmd to select multiple forums.',
 
 	'LIVE_SEARCH_FORUM_ON'				=> '<strong>Turn on the quick search of forums</strong>',
 	'LIVE_SEARCH_TOPIC_ON'				=> '<strong>Turn on the quick search of topics</strong>',

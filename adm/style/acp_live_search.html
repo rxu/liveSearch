@@ -180,7 +180,11 @@
 		    <dt><label for="live_search_exclude_forums">{{ lang('LIVE_SEARCH_EXCLUDE_FORUMS') }}{{ lang('COLON') }}</label><br />
                 <span>{{ lang('LIVE_SEARCH_EXCLUDE_FORUMS_EXPLAIN') }}</span>
             </dt>
-		    <dd><input type="text" id="live_search_exclude_forums" name="live_search_exclude_forums"   value='{{ LIVE_SEARCH_EXCLUDE_FORUMS }}'  style='width:200px;'  /></dd>
+		    <dd>
+				<select id="live_search_exclude_forums" name="live_search_exclude_forums[]" multiple="multiple" size="10" style="width: 300px;">
+					{{ S_EXCLUDE_FORUM_OPTIONS }}
+				</select>
+			</dd>
 	    </dl>
     </fieldset>
 	<p class="submit-buttons">
