@@ -1,9 +1,9 @@
 <?php
 /**
 *
-* liveSearch [English]
+* livesearch [English]
 *
-* @package liveSearch
+* @package livesearch
 * @copyright (c) 2014 alg
 * @license http://opensource.org/licenses/gpl-license.php GNU Public License
 *
@@ -70,7 +70,10 @@ $lang = array_merge($lang, array(
 	//*******version 2.0.*******
 	'LIVE_SEARCH_GROUP'		=> 'Group',
 	'LIVE_SEARCH_GROUP_TXT'		=> 'Group name...',
-	'LIVESEARCH_GROUP_T'	=> 'For quick search start typing the group name',
+	'LIVE_SEARCH_GROUP_T'	=> 'For quick search start typing the group name',
 	//*******version 2.0.2.*******
 	'LIVE_SEARCH_YOU_SELECTED_TOPIC'	=> 'You are choosed topic number ',
+	//*******version 4.0.*******
+	'LIVE_SEARCH_NO_RESULTS'	=> 'No results found',
+	'LIVE_SEARCH_OLD_EXTENSION_INSTALLED'	=> 'The previous version of Live Search (alg/liveSearch) is still installed. Disable it and delete its data in the ACP under “Customise → Manage extensions” before installing this version.',
 ));

@@ -132,7 +132,7 @@
         var pos = this.options.fixedPos ? 'fixed' : 'absolute';
         this.dom.$results.css({
             position: pos,
-           
+
         });
         this.dom.$results.width(this.options.width);
         $('body').append(this.dom.$results);
@@ -324,6 +324,7 @@
             };
             $.ajax({
                 url: this.makeUrl(filter),
+                dataType: 'json',
                 success: ajaxCallback,
                 error: function () {
                     ajaxCallback(false);
@@ -374,17 +375,18 @@
 
     $.Autocompleter.prototype.parseRemoteData = function (remoteData) {
         var results = [];
-        var text = String(remoteData).replace('\r\n', '\n');
-        var i, j, data, line, lines = text.split('\n');
-        var value;
-        for (i = 0; i < lines.length; i++) {
-            line = lines[i].split('|');
-            data = [];
-            for (j = 0; j < line.length; j++) {
-                data.push(unescape(line[j]));
+        var i, row, value, data;
+        if (!$.isArray(remoteData)) {
+            return results;
+        }
+        for (i = 0; i < remoteData.length; i++) {
+            row = remoteData[i];
+            if (!$.isArray(row) || row.length < 1) {
+                continue;
             }
-            value = data.shift();
-            results.push({ value: unescape(value), data: data });
+            value = String(row[0]);
+            data = row.slice(1);
+            results.push({ value: value, data: data });
         }
         return results;
     };
@@ -418,7 +420,7 @@
                 if (typeof data !== 'object') {
                     data = {};
                 }
-                pattern = String(filter);
+                pattern = String(filter).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
                 if (!this.options.matchInside) {
                     pattern = '^' + pattern;
                 }
@@ -468,13 +470,11 @@
 
     $.Autocompleter.prototype.showResults = function (results, filter) {
         var self = this;
-        if (this.options.addClassUl == 'undefined')
-            var $ul = $('<ul></ul>');
-        else
-            var $ul = $('<ul class="' +this.options.addClassUl + '"></ul>');
+        var $ul = (typeof this.options.addClassUl === 'undefined')
+            ? $('<ul></ul>')
+            : $('<ul class="' + this.options.addClassUl + '"></ul>');
 
         var i, result, $li, extraWidth, first = false, $first = false;
-        var numResults = results.length;
         var numResults = this.options.maxItemsToShow > 0 ? Math.min(this.options.maxItemsToShow, results.length) : results.length;
         for (i = 0; i < numResults; i++) {
             result = results[i];

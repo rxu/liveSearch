@@ -1,6 +1,6 @@
 
 Live Search (as in Google)
-[![Build Status](https://travis-ci.org/alg5/liveSearch.svg?branch=dev_3.2.x)](https://travis-ci.org/alg5/liveSearch)
+[![Tests](https://github.com/rxu/liveSearch/actions/workflows/tests.yml/badge.svg)](https://github.com/rxu/liveSearch/actions/workflows/tests.yml)
 
 The extension allows to navigate quikly to the forum/topic/user by typing a part of the name:
 1. Quick search for forums shows all the forums in the board that contain the entered text
@@ -21,9 +21,13 @@ The extension allows to navigate quikly to the forum/topic/user by typing a part
 On the settings page there is an option to turn on/off any search.
 Repository: https://github.com/alg5/liveSearch
 Installation:
-Copy all the repo content to the folder ext/alg/liveSearch/
+Copy all the repo content to the folder ext/alg/livesearch/
 Go to the administrator panel: ACP -> Personalisation -> Extension manage
-Turn the "liveSearch" extension on
+Turn the "livesearch" extension on
+Upgrading from 3.x: version 4.0.0 uses the extension name `alg/livesearch`
+and the directory `ext/alg/livesearch` (all lowercase). Disable the old
+`alg/liveSearch` extension before replacing its directory and enabling
+the new one.
 Supported languages:
 - English
 - French
@@ -51,9 +55,9 @@ Supported languages:
 На странице настроек можно включить/отключить любой из поисков, а также настроить параметры, с какого введённого символа начинать поиск и сколько результатов отображать
 Репозиторий: https://github.com/alg5/liveSearch
 Инсталляция:
-Скопируйте всё содержимое репозитория в папку ext/alg/liveSearch/
+Скопируйте всё содержимое репозитория в папку ext/alg/livesearch/
 Перейдите в Панель администратора: АСР-> Персонализация-> Управление расширениями 
-Включите расширение "liveSearch"
+Включите расширение "livesearch"
 Поддерживаемые языки:
 - Английский
 - Русский

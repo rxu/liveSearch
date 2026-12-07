@@ -1,8 +1,8 @@
 imports:
     - { resource: tables.yml }
 services:
-    alg.liveSearch.listener:
-        class: alg\liveSearch\event\listener
+    alg.livesearch.listener:
+        class: alg\livesearch\event\listener
         arguments:
             - '@config'
             - '@template'
@@ -13,21 +13,80 @@ services:
             - '@request'
         tags:
             - { name: event.listener }
-    alg.liveSearch.liveSearch_ajax_handler:
-        class: alg\liveSearch\controller\livesearch_ajax_handler
+
+    alg.livesearch.search_policy:
+        class: alg\livesearch\service\search_policy
         arguments:
             - '@config'
-            - '@dbal.conn'
             - '@auth'
-            - '@template'
             - '@user'
-            - '@cache'
-            - '%core.root_path%'
-            - '%core.php_ext%'
-            - '@request'
-            - '@service_container'
-            - '@pagination'
+
+    alg.livesearch.search_repository:
+        class: alg\livesearch\repository\search_repository
+        arguments:
+            - '@dbal.conn'
             - '@content.visibility'
-            - '@profilefields.manager'
             - '@dispatcher'
             - '%tables.groups%'
+
+    alg.livesearch.user_content_repository:
+        class: alg\livesearch\repository\user_content_repository
+        arguments:
+            - '@dbal.conn'
+            - '@content.visibility'
+            - '@dispatcher'
+
+    alg.livesearch.autocomplete_presenter:
+        class: alg\livesearch\presenter\autocomplete_presenter
+        arguments:
+            - '@config'
+            - '@auth'
+            - '@user'
+            - '%core.root_path%'
+            - '%core.php_ext%'
+
+    alg.livesearch.user_content_presenter:
+        class: alg\livesearch\presenter\user_content_presenter
+        arguments:
+            - '@config'
+            - '@auth'
+            - '@user'
+            - '@cache'
+            - '@content.visibility'
+            - '@dispatcher'
+            - '%core.root_path%'
+            - '%core.php_ext%'
+
+    alg.livesearch.search_service:
+        class: alg\livesearch\service\search_service
+        arguments:
+            - '@alg.livesearch.search_policy'
+            - '@alg.livesearch.search_repository'
+            - '@alg.livesearch.autocomplete_presenter'
+            - '@dispatcher'
+            - '@user'
+
+    alg.livesearch.user_content_service:
+        class: alg\livesearch\service\user_content_service
+        arguments:
+            - '@alg.livesearch.search_policy'
+            - '@alg.livesearch.user_content_repository'
+            - '@alg.livesearch.user_content_presenter'
+            - '@config'
+            - '@user'
+            - '@pagination'
+            - '@controller.helper'
+            - '@dispatcher'
+
+    alg.livesearch.livesearch_ajax_handler:
+        class: alg\livesearch\controller\livesearch_ajax_handler
+        arguments:
+            - '@alg.livesearch.search_policy'
+            - '@alg.livesearch.search_service'
+            - '@alg.livesearch.user_content_service'
+            - '@template'
+            - '@user'
+            - '@request'
+            - '@pagination'
+            - '%core.root_path%'
+            - '%core.php_ext%'

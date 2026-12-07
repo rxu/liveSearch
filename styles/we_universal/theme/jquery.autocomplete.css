@@ -1,3 +1,11 @@
+/*
+ * Override for the we_universal style (phpBB 3.3 branch).
+ *
+ * A style-specific file replaces the one from styles/all, so the base rules
+ * are repeated here. The input height and line-height are intentionally left
+ * to the style: we_universal uses its own input metrics and the fixed values
+ * from the base file would clip the text.
+ */
 .acInput {
       	width: 125px;
 	background-color: #FFFFFF;

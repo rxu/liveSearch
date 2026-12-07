@@ -1,17 +1,53 @@
-(function ($) {  
-if (LIVE_SEARCH_USE_EYE_BUTTON)
-{
-    var obj = { };
-   $(obj).eye({
-            name: 'ls_eye',
-            title_open:LIVE_SEARCH_EYE_BUTTON_OPEN_T,
-            title_close:LIVE_SEARCH_EYE_BUTTON_CLOSE_T,
-            id: ['livesearch_btn', 'livesearch'],
-	    });
-}
+(function ($) {
+    if (typeof LIVE_SEARCH_NO_RESULTS !== 'undefined') {
+        $.fn.autocomplete_ls.defaults.noResultsText = LIVE_SEARCH_NO_RESULTS;
+    }
+
+    function initEye() {
+        var $eye = $('#livesearch-eye');
+        if (!$eye.length) {
+            return;
+        }
+
+        var $btn = $('#livesearch_btn');
+        var $panel = $('#livesearch');
+        var $icon = $eye.find('i');
+        // Versioned key: the pre-4.0 extension stored its own state under
+        // '_eye_ls_eye', so a new key keeps the panel visible after upgrade.
+        var key = '_eye_ls_eye_4';
+        var visible = true;
+
+        try {
+            visible = localStorage.getItem(key) !== '0';
+        } catch (e) {}
+
+        function render() {
+            $btn.toggle(visible);
+            if (!visible) {
+                $panel.hide();
+            }
+            $icon.toggleClass('fa-eye', visible)
+                .toggleClass('fa-eye-slash', !visible);
+            $eye.attr('aria-pressed', visible ? 'true' : 'false')
+                .attr('title', visible ? LIVE_SEARCH_EYE_BUTTON_CLOSE_T : LIVE_SEARCH_EYE_BUTTON_OPEN_T)
+                .attr('aria-label', visible ? LIVE_SEARCH_EYE_BUTTON_CLOSE_T : LIVE_SEARCH_EYE_BUTTON_OPEN_T);
+        }
+
+        $eye.on('click', function () {
+            visible = !visible;
+            try {
+                localStorage.setItem(key, visible ? '1' : '0');
+            } catch (e) {}
+            render();
+        });
+
+        render();
+    }
+
     //****show-hide button update*****
-    
+
     $().ready(function () {
+        initEye();
        // showHideliveSearch();
         $(".livesearch-btn").hoverIntent(function ()
         {
@@ -39,7 +75,7 @@ if (LIVE_SEARCH_USE_EYE_BUTTON)
         $(".user-live-search").on('keyup', function (e) {
             $('.user-handle').hide();
         });
-        
+
         //live search forum
         $(".forum-live-search").autocomplete_ls(
 		    {
@@ -57,7 +93,7 @@ if (LIVE_SEARCH_USE_EYE_BUTTON)
 		        onItemSelect: function (item) {
 		            goto_forum(item);
 		        },
-	
+
 		    });
 
         //live search topic
@@ -84,6 +120,7 @@ if (LIVE_SEARCH_USE_EYE_BUTTON)
             url: U_USER_LS_PATH,
             selectFirst: true,
             minChars: minChars_user,
+            maxItemsToShow: maxItemsToShow_user,
 
             showResult: function (value, data) {
                 return hilight(value, $(".user-live-search").val()) ;
@@ -98,16 +135,17 @@ if (LIVE_SEARCH_USE_EYE_BUTTON)
             url: U_USER_PM_LS_PATH,
             selectFirst: true,
             minChars: minChars_user,
+            maxItemsToShow: maxItemsToShow_user,
            fixedPos:false,
             showResult: function (value, data) {
-                return hilight(value, $(".user-live-search").val()) ;
+                return hilight(value, $(".user-live-search_pm").val()) ;
           },
             onItemSelect: function (item) {
                 goto_user_pm(item);
             }
         });
         //Live search similar topic during new topic
- 
+
         if (S_SIMILARTOPIC_SHOW)
         {
             var new_topic = $('.ls-similartopics').next().find('input[name=subject]');
@@ -123,7 +161,7 @@ if (LIVE_SEARCH_USE_EYE_BUTTON)
                     hideAfterSelect:LIVE_SEARCH_HIDE_AFTER_SELECT,
 
 		            showResult: function (value, data) {
-		                return '<span style="">' + hilight(value, $(".topic-live-search").val()) + '</span>';
+		                return '<span style="">' + hilight(value, $('.ls-similartopics').next().find('input[name=subject]').val()) + '</span>';
 		            },
 		            onItemSelect: function (item) {
 		                goto_topic(item);
@@ -133,7 +171,7 @@ if (LIVE_SEARCH_USE_EYE_BUTTON)
         }
 
         if (S_LIVESEARCH_MCP)
-        {   
+        {
             initMcpLiveSearch();
         }
 
@@ -143,11 +181,17 @@ if (LIVE_SEARCH_USE_EYE_BUTTON)
 
 
     function hilight(value, term) {
-        return value.replace(new RegExp("(?![^&;]+;)(?!<[^<>]*)(" + term.replace(/([\^\$\(\)\[\]\{\}\*\.\+\?\|\\])/gi, "\\$1") + ")(?![^<>]*>)(?![^&;]+;)", "gi"), "<strong>$1</strong>");
+        value = String(value || '');
+        term = String(term || '');
+        if (term === '') {
+            return value;
+        }
+        var pattern = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        return value.replace(new RegExp('(' + pattern + ')', 'gi'), '<strong>$1</strong>');
     }
     function goto_forum(item) {
         var f = item.data[0];
-        if (f) 
+        if (f)
         {
             $(".forum-live-search").val('');
             var wnd = LIVE_SEARCH_SHOW_IN_NEW_WINDOW ? '_blank' : '_parent';
@@ -161,7 +205,7 @@ if (LIVE_SEARCH_USE_EYE_BUTTON)
         var t = item.data[0];
         var f = item.data[1];
         if (t) {
-            $("#live_search").val('');
+            $(".topic-live-search").val('');
             var wnd = LIVE_SEARCH_SHOW_IN_NEW_WINDOW ? '_blank' : '_parent';
             var topicLink = S_CANONICAL_TOPIC_TYPE ? 'f=' + f + '&t=' + t :  't=' + t;
             if (U_TOPIC_REDIRECT.indexOf("?sid=") >-1 ) topicLink = "&" + topicLink
@@ -171,118 +215,81 @@ if (LIVE_SEARCH_USE_EYE_BUTTON)
         return false;
     }
     function goto_user(item) {
-
-        if (item) {
-            var newVal = '<div class="user_drag">' + $(".user-live-search").val() + '</div>';
-            $(".user-live-search").html(newVal);
-
-            var position = $(".user-live-search").position();
-            var t = (position.top + 9) + 'px';
-            var l = position.left + 'px';
-            var w =  $(".user-live-search").width() + 'px'; 
-            $('.user-handle').css({ 'top': t, 'left': l});
-            $('.user-handle').show();
-
-            var username = item.value;
-            var user_id = item.data[0];
-             $('.ls-contacts').empty();
-             var new_contact  = '';
-             var len = item.data.length -1;
-             var contacts_arr = item.data.clone();
-            contacts_arr.shift();
-            for (var  i=0; i<contacts_arr.length; i++)
-            {
-                var arr = contacts_arr[i].split('^');
-                var contact_name = arr[0];
-                var contact_desc = arr[1];
-                var contact_url = arr[2];
-                var REMAINDER =i % 4;
-               // var new_contact  = '';
-                var class_contact;        
-                //var url_contact;        
-                switch ( contact_name)
-                {
-                    case 'profile':
-                        class_contact =  'live_search_contact-icon icon fa-user fa-fw';
-                        contact_url = U_PROFILE_LS_PATH + user_id;
-                        break;
-                     case 'pm':
-                        class_contact =  'live_search_contact-icon contact-icon ' + arr[0] + '-icon';
-                        contact_url = U_PM_LS_PATH + user_id;
-                        break;
-                     case 'email':
-                        class_contact =  'live_search_contact-icon contact-icon ' + arr[0] + '-icon';
-                       contact_url =  arr[2];
-                        break;
-                     case 'jabber':
-                        class_contact =  'live_search_contact-icon contact-icon ' + arr[0] + '-icon';
-                       contact_url = U_JABBER_LS_PATH + user_id;
-                        break;
-                   default:
-                        class_contact =  'live_search_contact-icon contact-icon ' + arr[0] + '-icon';
-                       contact_url = arr[2];
-                }                
-                var S_LAST_CELL = ((REMAINDER == 3) || (i == (contacts_arr.length-1)  && contacts_arr.length < 4)) ;
-				if (REMAINDER == 0)
-                {
-                    new_contact = new_contact + '<div>';
-                }
-                new_contact =  new_contact + '<a href="' + contact_url + '" title="'  + contact_desc + '"';
-                if (S_LAST_CELL)
-                {
-                    var new_contact = new_contact + ' class="last-cell"';
-                }
-                //debug
-//                if (contact_name == 'profile')
-//                {
-//                    alert ('listenrer: ' + U_PROFILE_LS_PATH + '; controller: ' + contact_url);
-//                }
-                if (contact_name == 'jabber')
-                {
-                    var new_contact = new_contact + ' onclick="popup(this.href, 750, 320); return false;"';
-                }
-                if (contact_url.indexOf('http') > -1)
-                {
-                     var new_contact = new_contact + ' target="_blank"';
-                }
-                var new_contact = new_contact + '>';
-                var new_contact = new_contact + '<span class="';
-                new_contact = new_contact + class_contact + '"></span></a>';
-                if ( REMAINDER == 3 || i ==  (contacts_arr.length-1))
-                {
-					new_contact = new_contact + '</div>';
-				}
-            }
-            $('.ls-contacts').append(new_contact);
-   
-            $('.topics-live-search-board').on('click', function (e) {
-                e.preventDefault();
-                var usertopic_path = U_USERTOPIC_LS_PATH  + '0/0/' + user_id;
-                window.location = usertopic_path;
-            });
- 
-            $('.topics-live-search-forum').on('click', function (e) {
-                e.preventDefault();
-                var usertopic_path = U_USERTOPIC_LS_PATH  + S_FORUM_ID + '/0/' + user_id;
-                window.location = usertopic_path;
-            });
-
-            $('.posts-live-search-board').on('click', function (e) {
-                e.preventDefault();
-                var userpost_path = U_USERPOST_LS_PATH  +  '0/0/' + user_id  ;
-               window.location = userpost_path;
-            });
-             $('.posts-live-search-forum').on('click', function (e) {
-                e.preventDefault();
-                var userpost_path = U_USERPOST_LS_PATH  + + S_FORUM_ID  + '/0/' + user_id;
-               window.location = userpost_path;
-            });
-             $('.posts-live-search-topic').on('click', function (e) {
-                e.preventDefault();
-                var userpost_path = U_USERPOST_LS_PATH  + + S_FORUM_ID  + '/' + S_TOPIC_ID + '/' + user_id;
-               window.location = userpost_path;
-            });
+        if (!item) {
+            return false;
         }
+
+        var user_id = item.data[0];
+        var position = $(".user-live-search").position();
+        $('.user-handle').css({
+            'top': (position.top + 9) + 'px',
+            'left': position.left + 'px'
+        }).show();
+
+        var $contacts = $('.ls-contacts').empty();
+        var contacts = item.data.slice(1);
+        var $row = null;
+
+        for (var i = 0; i < contacts.length; i++) {
+            var contact = contacts[i];
+            if (!$.isArray(contact) || contact.length < 3) {
+                continue;
+            }
+
+            var contact_name = String(contact[0]);
+            var contact_desc = String(contact[1]);
+            var contact_url = String(contact[2]);
+            var class_contact = contact_name === 'profile'
+                ? 'live_search_contact-icon icon fa-user fa-fw'
+                : 'live_search_contact-icon contact-icon ' + contact_name + '-icon';
+
+            if (i % 4 === 0) {
+                $row = $('<div>');
+                $contacts.append($row);
+            }
+
+            var $link = $('<a>')
+                .attr('href', contact_url)
+                .attr('title', contact_desc);
+
+            if (i % 4 === 3 || i === contacts.length - 1) {
+                $link.addClass('last-cell');
+            }
+            if (contact_name === 'jabber') {
+                $link.on('click', function (e) {
+                    e.preventDefault();
+                    popup(this.href, 750, 320);
+                });
+            }
+            if (contact_url.indexOf('http') === 0) {
+                $link.attr('target', '_blank');
+            }
+
+            $link.append($('<span>').addClass(class_contact));
+            $row.append($link);
+        }
+
+        $('.topics-live-search-board').off('click.livesearch').on('click.livesearch', function (e) {
+            e.preventDefault();
+            window.location = U_USERTOPIC_LS_PATH + '0/0/' + user_id;
+        });
+        $('.topics-live-search-forum').off('click.livesearch').on('click.livesearch', function (e) {
+            e.preventDefault();
+            window.location = U_USERTOPIC_LS_PATH + S_FORUM_ID + '/0/' + user_id;
+        });
+        $('.posts-live-search-board').off('click.livesearch').on('click.livesearch', function (e) {
+            e.preventDefault();
+            window.location = U_USERPOST_LS_PATH + '0/0/' + user_id;
+        });
+        $('.posts-live-search-forum').off('click.livesearch').on('click.livesearch', function (e) {
+            e.preventDefault();
+            window.location = U_USERPOST_LS_PATH + S_FORUM_ID + '/0/' + user_id;
+        });
+        $('.posts-live-search-topic').off('click.livesearch').on('click.livesearch', function (e) {
+            e.preventDefault();
+            window.location = U_USERPOST_LS_PATH + S_FORUM_ID + '/' + S_TOPIC_ID + '/' + user_id;
+        });
+
         return false;
     }
 
@@ -292,19 +299,6 @@ if (LIVE_SEARCH_USE_EYE_BUTTON)
 			var new_value = (old_value)? old_value+'\n'+item.value : item.value;
 			$("#username_list").val(new_value);
 
-    }
-
-    if (!Array.prototype.clone)
-    {
-        Array.prototype.clone = function () 
-        {
-            var arr1 = new Array();
-            for (var property in this) 
-            {
-                arr1[property] = typeof (this[property]) == 'object' ? this[property].clone() : this[property]
-            }
-            return arr1;
-        }
     }
 
     //MCP Livesearch
@@ -336,21 +330,13 @@ if (LIVE_SEARCH_USE_EYE_BUTTON)
                 var elem = $("#topicsearch_ls");
                 var totopicElem = $("#to_topic_id");
 
-                console.log(elem);
                 mcp_topic_search(elem, totopicElem);
-//                var txtArea = $("#ban");
-//                mcp_user_search(elem, txtArea)
-
-                var elem =  $("#forumsearch_ls");
-                var cbo = $("select[name='to_forum_id']");
-                forum_search(elem, cbo);
             }
-            if (MCP_TOPIC_MOVE)
+            if (MCP_TOPIC_VIEW || MCP_TOPIC_MOVE)
             {
-                var elem =  $("#forumsearch_ls");
+                var elem = $("#forumsearch_ls");
                 var cbo = $("select[name='to_forum_id']");
                 forum_search(elem, cbo);
-            
             }
     }
 
@@ -373,9 +359,9 @@ if (LIVE_SEARCH_USE_EYE_BUTTON)
                 if(txtarea !=null)
                     add_user_to_textarea(item, txtarea);
             },
-    
+
         });
-    
+
     }
 
     function mcp_topic_search(elem, totopicElem)
@@ -391,7 +377,7 @@ if (LIVE_SEARCH_USE_EYE_BUTTON)
 		        minChars: minChars_topic,
 
 		        showResult: function (value, data) {
-		            return '<span style="">' + hilight(value, $(".topic-live-search").val()) + data[2] + '</span>';
+		            return '<span style="">' + hilight(value, $(elem).val()) + data[2] + '</span>';
 		        },
 		        onItemSelect: function (item) {
                     if(totopicElem !=null)
@@ -399,7 +385,7 @@ if (LIVE_SEARCH_USE_EYE_BUTTON)
                         $(totopicElem).val(item.data[0]);
                         var dl = $(totopicElem).parent().parent();
                         var dds = $(dl).find("dd");
-                        if($(dds).length >1) 
+                        if($(dds).length >1)
                         {
                             $(dds).last().remove();
 
@@ -410,9 +396,9 @@ if (LIVE_SEARCH_USE_EYE_BUTTON)
                     }
 		            //goto_topic(item);
 		        }
-    
+
         });
-    
+
     }
 
     function forum_search(elem, cbo)
@@ -432,15 +418,13 @@ if (LIVE_SEARCH_USE_EYE_BUTTON)
                     onItemSelect: function (item) {
                         select_combo(item, cbo);
                     },
-    
-                });    
+
+                });
     }
 
 
     function select_combo(item, cbo)
     {
-    console.log(cbo);
-    console.log($(cbo).find("option[value='" + item.data[0] + "']"));
        $(cbo).find("option[value='" + item.data[0] + "']").attr("selected","selected");
     }
 
@@ -450,7 +434,7 @@ if (LIVE_SEARCH_USE_EYE_BUTTON)
         var new_val = $.trim( $(txtarea).val());
         if (new_val.indexOf(user) <0)
         {
-            if (new_val != ''  ) 
+            if (new_val != ''  )
                 new_val = new_val + '\n';
             new_val = new_val + item.value;
         }

@@ -36,6 +36,7 @@
 		var LIVE_SEARCH_EYE_BUTTON_OPEN_T = '{{ LIVE_SEARCH_EYE_BUTTON_OPEN_T }}';
 		var LIVE_SEARCH_EYE_BUTTON_CLOSE_T = '{{ LIVE_SEARCH_EYE_BUTTON_CLOSE_T }}';
 		var LIVE_SEARCH_HIDE_AFTER_SELECT = '{{ LIVE_SEARCH_HIDE_AFTER_SELECT }}';
+		var LIVE_SEARCH_NO_RESULTS = '{{ lang("LIVE_SEARCH_NO_RESULTS")|e('js') }}';
 
 		//MCP
 		var L_LIVE_SEARCH_YOU_SELECTED_TOPIC = '{{ lang("LIVE_SEARCH_YOU_SELECTED_TOPIC") }}';
@@ -52,17 +53,9 @@
 		var MCP_TOPIC_MOVE = '{{ MCP_TOPIC_MOVE }}';
 		//alert(MCP_TOPIC_MOVE);
 	</script>
-	{% INCLUDEJS '@alg_liveSearch/jquery.autocomplete.js' %}
-	{% INCLUDECSS '@alg_liveSearch/jquery.autocomplete.css' %}
-	{% INCLUDEJS '@alg_liveSearch/hoverIntent.minified.js' %}
-	{#  INCLUDEJS @alg_liveSearch/jquery.autocomplete.js > #}
-	{#  INCLUDEJS @alg_liveSearch/hoverIntent.minified.js --> #}
-	{% if LIVE_SEARCH_USE_EYE_BUTTON %}
-		{% INCLUDEJS '@alg_liveSearch/../jquery.eye/jquery.eye.js' %}
-		{%  INCLUDECSS '@alg_liveSearch/../jquery.eye/jquery.eye.css' %}
-	{% endif %}
-	{% INCLUDEJS '@alg_liveSearch/live_search.js' %}
-	{% INCLUDECSS '@alg_liveSearch/live_search.css' %}
+	{% INCLUDEJS '@alg_livesearch/jquery.autocomplete.js' %}
+	{% INCLUDEJS '@alg_livesearch/hoverIntent.minified.js' %}
+	{% INCLUDEJS '@alg_livesearch/live_search.js' %}
 {% endif %}
 
- 
+

@@ -1,10 +1,10 @@
 <?php
 /**
 *
-* liveSearch [French]
+* livesearch [French]
 * French translation by Galixte (http://www.galixte.com)
 *
-* @package liveSearch
+* @package livesearch
 * @copyright (c) 2014 alg
 * @license http://opensource.org/licenses/gpl-license.php GNU Public License
 *
@@ -75,7 +75,10 @@ $lang = array_merge($lang, array(
 	//*******version 2.0.*******
 	'LIVE_SEARCH_GROUP'		=> 'Groupe',
 	'LIVE_SEARCH_GROUP_TXT'		=> 'Nom du groupe...',
-	'LIVESEARCH_GROUP_T'	=> 'Pour une recherche rapide, commencez à saisir le nom du groupe',
+	'LIVE_SEARCH_GROUP_T'	=> 'Pour une recherche rapide, commencez à saisir le nom du groupe',
 	//*******version 2.0.2.*******
-	'LIVE_SEARCH_YOU_SELECTED_TOPIC'	=> 'Vous avez choisi le numéro de sujet',	
+	'LIVE_SEARCH_YOU_SELECTED_TOPIC'	=> 'Vous avez choisi le numéro de sujet',
+	//*******version 4.0.*******
+	'LIVE_SEARCH_NO_RESULTS'	=> 'Aucun résultat',
+	'LIVE_SEARCH_OLD_EXTENSION_INSTALLED'	=> 'L’ancienne version de Live Search (alg/liveSearch) est toujours installée. Désactivez-la et supprimez ses données dans le PCA sous « Personnalisation → Gérer les extensions » avant d’installer cette version.',
 ));

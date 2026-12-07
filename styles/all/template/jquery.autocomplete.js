@@ -133,12 +133,11 @@
         }
         $(this.dom.$results).css("z-index", this.options.zIndex);
         //document.getElementById(this.options.resultsClass).style.zIndex = this.options.zIndex;
-        console.log(this.dom.$results);
 
         var pos = this.options.fixedPos ? 'fixed' : 'absolute';
         this.dom.$results.css({
             position: pos,
-           
+
         });
         this.dom.$results.width(this.options.width);
         $('body').append(this.dom.$results);
@@ -329,6 +328,7 @@
             };
             $.ajax({
                 url: this.makeUrl(filter),
+                dataType: 'json',
                 success: ajaxCallback,
                 error: function () {
                     ajaxCallback(false);
@@ -379,17 +379,18 @@
 
     $.Autocompleter.prototype.parseRemoteData = function (remoteData) {
         var results = [];
-        var text = String(remoteData).replace('\r\n', '\n');
-        var i, j, data, line, lines = text.split('\n');
-        var value;
-        for (i = 0; i < lines.length; i++) {
-            line = lines[i].split('|');
-            data = [];
-            for (j = 0; j < line.length; j++) {
-                data.push(unescape(line[j]));
+        var i, row, value, data;
+        if (!$.isArray(remoteData)) {
+            return results;
+        }
+        for (i = 0; i < remoteData.length; i++) {
+            row = remoteData[i];
+            if (!$.isArray(row) || row.length < 1) {
+                continue;
             }
-            value = data.shift();
-            results.push({ value: unescape(value), data: data });
+            value = String(row[0]);
+            data = row.slice(1);
+            results.push({ value: value, data: data });
         }
         return results;
     };
@@ -423,7 +424,7 @@
                 if (typeof data !== 'object') {
                     data = {};
                 }
-                pattern = String(filter);
+                pattern = String(filter).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
                 if (!this.options.matchInside) {
                     pattern = '^' + pattern;
                 }
@@ -473,14 +474,26 @@
 
     $.Autocompleter.prototype.showResults = function (results, filter) {
         var self = this;
-        if (this.options.addClassUl == 'undefined')
-            var $ul = $('<ul></ul>');
-        else
-            var $ul = $('<ul class="' +this.options.addClassUl + '"></ul>');
+        var $ul = (typeof this.options.addClassUl === 'undefined')
+            ? $('<ul></ul>')
+            : $('<ul class="' + this.options.addClassUl + '"></ul>');
 
         var i, result, $li, extraWidth, first = false, $first = false;
-        var numResults = results.length;
         var numResults = this.options.maxItemsToShow > 0 ? Math.min(this.options.maxItemsToShow, results.length) : results.length;
+
+        // Do not leave an empty bordered dropdown behind when nothing matched.
+        if (numResults === 0) {
+            if (!this.options.noResultsText) {
+                this.dom.$results.hide().empty();
+                return;
+            }
+            this.position();
+            this.dom.$results
+                .html($('<div></div>').addClass('acNoResults').text(this.options.noResultsText))
+                .show();
+            return;
+        }
+
         for (i = 0; i < numResults; i++) {
             result = results[i];
             $li = $('<li>' + this.showResult(result.value, result.data) + '</li>');
@@ -598,10 +611,9 @@
         var value = $li.data('value');
         var data = $li.data('data');
         var displayValue = this.displayValue(value, data).replace(/&quot;/g, '"');;
-        
+
         this.lastProcessedValue_ = displayValue;
         this.lastSelectedValue_ = displayValue;
-        console.log('displayValue = ' + displayValue);
        this.dom.$elem.val(displayValue).focus();
         this.setCaret(displayValue.length);
         this.callHook('onItemSelect', { value: value, data: data });
@@ -699,6 +711,7 @@
         onNoMatch: false,
         fixedPos: true,
         hideAfterSelect:true,
+        noResultsText: '',
         zIndex:6
     };
 

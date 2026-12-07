@@ -1,9 +1,9 @@
 <?php
 /**
 *
-* liveSearch [Russian]
+* livesearch [Russian]
 *
-* @package liveSearch
+* @package livesearch
 * @copyright (c) 2014 alg
 * @license http://opensource.org/licenses/gpl-license.php GNU Public License
 *
@@ -37,6 +37,7 @@ if (empty($lang) || !is_array($lang))
 $lang = array_merge($lang, array(
 	'ACP_LIVE_SEARCH'		=> 'Quick search',
 	'ACP_LIVE_SEARCH_SETTINGS'				=> 'Quick search settings',
+	'LOG_CONFIG_LIVE_SEARCH'				=> 'Quick search settings updated',
 	'ACP_LIVE_SEARCH_SETTINGS_FORUMS'				=> 'Quick search of forums',
 	'ACP_LIVE_SEARCH_SETTINGS_TOPICS'				=> 'Quick search of topics',
 	'ACP_LIVE_SEARCH_SETTINGS_SIMILARTOPICS'				=> 'Quick search of similar topics when creating a new topic',
@@ -48,7 +49,7 @@ $lang = array_merge($lang, array(
 	'LIVE_SEARCH_MAX_ITEMS_TO_SHOW'				=> 'Number of results',
 	'LIVE_SEARCH_MAX_ITEMS_TO_SHOW_EXPLAIN'				=> 'Limits the result number that is shown in the dropdown list. The recommended value is 20.',
 	'LIVE_SEARCH_EXCLUDE_FORUMS'		=> 'Forums that are excluded from the live search',
-	'LIVE_SEARCH_EXCLUDE_FORUMS_EXPLAIN'		=> 'List of ID forums separated by a comma.',
+	'LIVE_SEARCH_EXCLUDE_FORUMS_EXPLAIN'		=> 'Select the forums to exclude from the live search. Use Ctrl/Cmd to select multiple forums.',
 
 	'LIVE_SEARCH_FORUM_ON'				=> '<strong>Turn on the quick search of forums</strong>',
 	'LIVE_SEARCH_TOPIC_ON'				=> '<strong>Turn on the quick search of topics</strong>',

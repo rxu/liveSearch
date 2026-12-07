@@ -1,10 +1,10 @@
 <?php
 /**
 *
-* liveSearch [French]
+* livesearch [French]
 * French translation by Galixte (http://www.galixte.com)
 *
-* @package liveSearch
+* @package livesearch
 * @copyright (c) 2014 alg
 * @license http://opensource.org/licenses/gpl-license.php GNU Public License
 *
@@ -42,6 +42,7 @@ if (empty($lang) || !is_array($lang))
 $lang = array_merge($lang, array(
 	'ACP_LIVE_SEARCH'		=> 'Recherche rapide',
 	'ACP_LIVE_SEARCH_SETTINGS'				=> 'Paramètres',
+	'LOG_CONFIG_LIVE_SEARCH'				=> 'Quick search settings updated',
 	'ACP_LIVE_SEARCH_SETTINGS_FORUMS'				=> 'Recherche rapide de forums',
 	'ACP_LIVE_SEARCH_SETTINGS_TOPICS'				=> 'Recherche rapide de sujets',
 	'ACP_LIVE_SEARCH_SETTINGS_SIMILARTOPICS'				=> 'Recherche rapide de sujets similaires',
@@ -53,7 +54,7 @@ $lang = array_merge($lang, array(
 	'LIVE_SEARCH_MAX_ITEMS_TO_SHOW'				=> 'Nombre de résultats',
 	'LIVE_SEARCH_MAX_ITEMS_TO_SHOW_EXPLAIN'				=> 'Nombre de résultats maximum affichés dans la liste déroulante.<br />Saisir une valeur comprise entre 1 et 50. La valeur recommandée est de 20.',
 	'LIVE_SEARCH_EXCLUDE_FORUMS'		=> 'Forums exclus de la recherche rapide',
-	'LIVE_SEARCH_EXCLUDE_FORUMS_EXPLAIN'		=> 'Saisir les ID des forums à exclure séparés par une virgule.',
+	'LIVE_SEARCH_EXCLUDE_FORUMS_EXPLAIN'		=> 'Selectionnez les forums a exclure de la recherche rapide. Utilisez Ctrl/Cmd pour en selectionner plusieurs.',
 
 	'LIVE_SEARCH_FORUM_ON'				=> '<strong>Activer la recherche rapide de forums</strong>',
 	'LIVE_SEARCH_TOPIC_ON'				=> '<strong>Activer la recherche rapide de sujets</strong>',

@@ -1,9 +1,9 @@
 <?php
 /**
 *
-* liveSearch [Russian]
+* livesearch [Russian]
 *
-* @package liveSearch
+* @package livesearch
 * @copyright (c) 2014 alg
 * @license http://opensource.org/licenses/gpl-license.php GNU Public License
 *
@@ -37,6 +37,7 @@ if (empty($lang) || !is_array($lang))
 $lang = array_merge($lang, array(
 	'ACP_LIVE_SEARCH'		=> 'Быстрый (живой) поиск',
 	'ACP_LIVE_SEARCH_SETTINGS'				=> 'Настройки быстрого поиска',
+	'LOG_CONFIG_LIVE_SEARCH'				=> 'Quick search settings updated',
 	'ACP_LIVE_SEARCH_SETTINGS_FORUMS'				=> 'Быстрый поиск по форумам',
 	'ACP_LIVE_SEARCH_SETTINGS_TOPICS'				=> 'Быстрый поиск по темам',
 	'ACP_LIVE_SEARCH_SETTINGS_SIMILARTOPICS'				=> 'Быстрый поиск похожих тем во время создания новой темы',
@@ -48,7 +49,7 @@ $lang = array_merge($lang, array(
 	'LIVE_SEARCH_MAX_ITEMS_TO_SHOW'				=> 'Число результатов',
 	'LIVE_SEARCH_MAX_ITEMS_TO_SHOW_EXPLAIN'				=> ' Ограничивает число результатов, которые будут показаны в выпадающем списке.. Рекомендованное значение 20.',
 	'LIVE_SEARCH_EXCLUDE_FORUMS'		=> 'Форумы, исключенные из живого поиска',
-	'LIVE_SEARCH_EXCLUDE_FORUMS_EXPLAIN'		=> 'Список разделённых запятыми номеров форумов',
+	'LIVE_SEARCH_EXCLUDE_FORUMS_EXPLAIN'		=> 'Выберите форумы, исключаемые из быстрого поиска. Для выбора нескольких форумов используйте Ctrl/Cmd.',
 
 	'LIVE_SEARCH_FORUM_ON'				=> '<strong> Включить быстрый поиск по форумам</strong>',
 	'LIVE_SEARCH_TOPIC_ON'				=> '<strong> Включить быстрый поиск по темам</strong>',

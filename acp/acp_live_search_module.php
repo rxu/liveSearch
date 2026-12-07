@@ -7,7 +7,7 @@
 *
 */
 
-namespace alg\liveSearch\acp;
+namespace alg\livesearch\acp;
 
 /**
 * @package acp
@@ -17,6 +17,18 @@ class acp_live_search_module
 	var $u_action;
 	var $new_config = array();
 
+	/** @var bool */
+	var $is_founder = false;
+
+	/** @var array Forum list available to the current admin */
+	var $forum_list = array();
+
+	/** @var array All forum ids */
+	var $all_forum_ids = array();
+
+	/** @var array Forum ids readable by the current admin */
+	var $readable_forum_ids = array();
+
 	function main($id, $mode)
 	{
 		global $db, $user, $auth, $template, $request;
@@ -24,8 +36,17 @@ class acp_live_search_module
 
 		$this->tpl_name = 'acp_live_search';
 		$this->page_title = 'ACP_LIVE_SEARCH_SETTINGS';
-		$action	= $request->variable('action', '');
-		$submit = (isset($_POST['submit'])) ? true : false;
+		$submit = $request->is_set_post('submit');
+
+		$this->is_founder = isset($user->data['user_type']) && (int) $user->data['user_type'] === USER_FOUNDER;
+		$this->readable_forum_ids = array_map('intval', array_keys($auth->acl_getf('f_read', true)));
+		$this->forum_list = make_forum_select(false, false, true, false, false, false, true);
+		$this->all_forum_ids = array_map('intval', array_keys($this->forum_list));
+
+		if (!$this->is_founder)
+		{
+			$this->forum_list = array_intersect_key($this->forum_list, array_flip($this->readable_forum_ids));
+		}
 
 		$form_key = 'acp_live_search';
 		add_form_key($form_key);
@@ -56,7 +77,10 @@ class acp_live_search_module
 			$live_search_hide_after_select = $request->variable('live_search_hide_after_select', 1);
 			$live_search_topic_link_type = $request->variable('live_search_topic_link_type', 1);
 			$live_search_use_eye_button = $request->variable('live_search_use_eye_button', 1);
-			$live_search_exclude_forums = $request->variable('live_search_exclude_forums', '');
+			$live_search_exclude_forums = $this->normalise_exclude_forums(
+				$request->variable('live_search_exclude_forums', array(0)),
+				(string) $config['live_search_exclude_forums']
+			);
 
 			$config->set('live_search_on_off_forum', $live_search_on_off_forum);
 			$config->set('live_search_on_off_topic', $live_search_on_off_topic);
@@ -75,39 +99,39 @@ class acp_live_search_module
 
 			if ($live_search_on_off_forum)
 			{
-				$live_search_min_num_symblols_forum= $request->variable('live_search_min_num_symblols_forum', 5);
-				$live_search_max_items_to_show_forum= $request->variable('live_search_max_items_to_show_forum', 20);
+				$live_search_min_num_symblols_forum = max(1, (int) $request->variable('live_search_min_num_symblols_forum', 5));
+				$live_search_max_items_to_show_forum = max(1, (int) $request->variable('live_search_max_items_to_show_forum', 20));
 				$config->set('live_search_min_num_symblols_forum', $live_search_min_num_symblols_forum);
 				$config->set('live_search_max_items_to_show_forum', $live_search_max_items_to_show_forum);
 			}
 			if ($live_search_on_off_topic)
 			{
-				$live_search_min_num_symblols_topic= $request->variable('live_search_min_num_symblols_topic', 5);
-				$live_search_max_items_to_show_topic= $request->variable('live_search_max_items_to_show_topic', 20);
+				$live_search_min_num_symblols_topic = max(1, (int) $request->variable('live_search_min_num_symblols_topic', 5));
+				$live_search_max_items_to_show_topic = max(1, (int) $request->variable('live_search_max_items_to_show_topic', 20));
 				$config->set('live_search_min_num_symblols_topic', $live_search_min_num_symblols_topic);
 				$config->set('live_search_max_items_to_show_topic', $live_search_max_items_to_show_topic);
 			}
 			if ($live_search_on_off_user)
 			{
-				$live_search_min_num_symblols_user= $request->variable('live_search_min_num_symblols_user', 5);
-				$live_search_max_items_to_show_user= $request->variable('live_search_max_items_to_show_user', 20);
+				$live_search_min_num_symblols_user = max(1, (int) $request->variable('live_search_min_num_symblols_user', 5));
+				$live_search_max_items_to_show_user = max(1, (int) $request->variable('live_search_max_items_to_show_user', 20));
 				$config->set('live_search_min_num_symblols_user', $live_search_min_num_symblols_user);
 				$config->set('live_search_max_items_to_show_user', $live_search_max_items_to_show_user);
 			}
 
 			if ($live_search_on_off_similartopic)
 			{
-				$live_search_min_num_symblols_similartopic= $request->variable('live_search_min_num_symblols_similartopic', 5);
-				$live_search_max_items_to_show_similartopic= $request->variable('live_search_max_items_to_show_similartopic', 20);
+				$live_search_min_num_symblols_similartopic = max(1, (int) $request->variable('live_search_min_num_symblols_similartopic', 5));
+				$live_search_max_items_to_show_similartopic = max(1, (int) $request->variable('live_search_max_items_to_show_similartopic', 20));
 				$config->set('live_search_min_num_symblols_similartopic', $live_search_min_num_symblols_similartopic);
 				$config->set('live_search_max_items_to_show_similartopic', $live_search_max_items_to_show_similartopic);
 			}
 			if ($live_search_on_off_acp)
 			{
-				$live_search_min_num_symblols_acp_user= $request->variable('live_search_min_num_symblols_acp_user', 1);
-				$live_search_min_num_symblols_acp_forum= $request->variable('live_search_min_num_symblols_acp_forum', 1);
-				$live_search_min_num_symblols_acp_group= $request->variable('live_search_min_num_symblols_acp_group', 1);
-				$live_search_max_items_to_show_acp= $request->variable('live_search_max_items_to_show_acp', 20);
+				$live_search_min_num_symblols_acp_user = max(1, (int) $request->variable('live_search_min_num_symblols_acp_user', 1));
+				$live_search_min_num_symblols_acp_forum = max(1, (int) $request->variable('live_search_min_num_symblols_acp_forum', 1));
+				$live_search_min_num_symblols_acp_group = max(1, (int) $request->variable('live_search_min_num_symblols_acp_group', 1));
+				$live_search_max_items_to_show_acp = max(1, (int) $request->variable('live_search_max_items_to_show_acp', 20));
 				$config->set('live_search_min_num_symblols_acp_user', $live_search_min_num_symblols_acp_user);
 				$config->set('live_search_min_num_symblols_acp_forum', $live_search_min_num_symblols_acp_forum);
 				$config->set('live_search_min_num_symblols_acp_group', $live_search_min_num_symblols_acp_group);
@@ -115,10 +139,10 @@ class acp_live_search_module
 			}
 			if ($live_search_on_off_mcp)
 			{
-				$live_search_min_num_symblols_mcp_user= $request->variable('live_search_min_num_symblols_mcp_user', 1);
-				$live_search_min_num_symblols_mcp_forum= $request->variable('live_search_min_num_symblols_mcp_forum', 1);
-				$live_search_min_num_symblols_mcp_group= $request->variable('live_search_min_num_symblols_mcp_group', 1);
-				$live_search_max_items_to_show_mcp= $request->variable('live_search_max_items_to_show_mcp', 20);
+				$live_search_min_num_symblols_mcp_user = max(1, (int) $request->variable('live_search_min_num_symblols_mcp_user', 1));
+				$live_search_min_num_symblols_mcp_forum = max(1, (int) $request->variable('live_search_min_num_symblols_mcp_forum', 1));
+				$live_search_min_num_symblols_mcp_group = max(1, (int) $request->variable('live_search_min_num_symblols_mcp_group', 1));
+				$live_search_max_items_to_show_mcp = max(1, (int) $request->variable('live_search_max_items_to_show_mcp', 20));
 				$config->set('live_search_min_num_symblols_mcp_user', $live_search_min_num_symblols_mcp_user);
 				$config->set('live_search_min_num_symblols_mcp_forum', $live_search_min_num_symblols_mcp_forum);
 				$config->set('live_search_min_num_symblols_mcp_group', $live_search_min_num_symblols_mcp_group);
@@ -126,6 +150,17 @@ class acp_live_search_module
 			}
 
 			trigger_error($user->lang['CONFIG_UPDATED'] . adm_back_link($this->u_action));
+		}
+
+		$exclude_forums = array_filter(array_map('intval', explode(',', (string) $config['live_search_exclude_forums'])));
+		$s_exclude_forum_options = '';
+		foreach ($this->forum_list as $forum_id => $forum_row)
+		{
+			$selected = in_array((int) $forum_id, $exclude_forums, true);
+			$s_exclude_forum_options .= '<option value="' . (int) $forum_id . '"'
+				. ($selected ? ' selected="selected"' : '')
+				. (!empty($forum_row['disabled']) ? ' disabled="disabled" class="disabled-option"' : '')
+				. '>' . $forum_row['padding'] . $forum_row['forum_name'] . '</option>';
 		}
 
 		$template->assign_vars(array(
@@ -163,7 +198,7 @@ class acp_live_search_module
 			'LIVE_SEARCH_HIDE_AFTER_SELECT'	=>  isset($config['live_search_hide_after_select']) ? $config['live_search_hide_after_select'] : 1,
 			'LIVE_SEARCH_TOPIC_LINK_TYPE'	=>  isset($config['live_search_topic_link_type']) ? $config['live_search_topic_link_type'] : 1,
 			'LIVE_SEARCH_USE_EYE_BUTTON'	=>  isset($config['live_search_use_eye_button']) ? $config['live_search_use_eye_button'] : 1,
-			'LIVE_SEARCH_EXCLUDE_FORUMS'	=>  isset($config['live_search_exclude_forums']) ? $config['live_search_exclude_forums'] : '',
+			'S_EXCLUDE_FORUM_OPTIONS'	=> $s_exclude_forum_options,
 
 			'S_ERROR'			=> (sizeof($error)) ? true : false,
 			'ERROR_MSG'			=> implode('<br />', $error),
@@ -171,5 +206,48 @@ class acp_live_search_module
 				)
 		);
 
+	}
+
+	/**
+	 * Normalise the posted excluded forum list.
+	 *
+	 * Preserve exclusions for forums the current admin cannot read when
+	 * the admin is not a founder.
+	 *
+	 * @param array|int $posted
+	 * @param string $current
+	 * @return string
+	 */
+	protected function normalise_exclude_forums($posted, $current)
+	{
+		$ids = array();
+		$posted = is_array($posted) ? $posted : array($posted);
+
+		foreach ($posted as $forum_id)
+		{
+			$forum_id = (int) $forum_id;
+			if ($forum_id > 0 && isset($this->forum_list[$forum_id]))
+			{
+				$ids[$forum_id] = $forum_id;
+			}
+		}
+
+		if (!$this->is_founder)
+		{
+			foreach (array_filter(array_map('intval', explode(',', (string) $current))) as $forum_id)
+			{
+				if ($forum_id > 0
+					&& in_array($forum_id, $this->all_forum_ids, true)
+					&& !in_array($forum_id, $this->readable_forum_ids, true))
+				{
+					$ids[$forum_id] = $forum_id;
+				}
+			}
+		}
+
+		$ids = array_values($ids);
+		sort($ids);
+
+		return implode(',', $ids);
 	}
 }
