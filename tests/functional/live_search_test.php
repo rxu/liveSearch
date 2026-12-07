@@ -54,6 +54,13 @@ class live_search_test extends \phpbb_functional_test_case
 		$this->assertStringContainsString('%3Cimg', $response);
 		$this->assertStringNotContainsString('<img', $response);
 
+		// Topic search is case-insensitive.
+		$this->create_topic(2, 'Posts merging', 'Live search case test.');
+		self::request('GET', 'livesearch/topic/0/0/0?q=posts', array(), false);
+		$data = json_decode(self::get_content(), true);
+		$this->assertNotEmpty($data);
+		$this->assertSame('Posts merging', $data[0][0]);
+
 		// The SQL injection payload must not be accepted as a route parameter.
 		self::request('GET', 'livesearch/usertopic/0/0/0%20OR%201%3D1', array(), false);
 		$this->assertSame(404, self::$client->getResponse()->getStatus());
@@ -69,10 +76,80 @@ class live_search_test extends \phpbb_functional_test_case
 		self::request('GET', 'livesearch/forum/0/0/0?q=' . rawurlencode('Your'), array(), false);
 		$this->assertNotEmpty(json_decode(self::get_content(), true));
 
+		// The MCP dialog limits the forum search to its selectable destinations.
+		self::request('GET', 'livesearch/forum/0/0/0?q=' . rawurlencode('Your') . '&forum_ids=999', array(), false);
+		$this->assertSame('[]', trim(self::get_content()));
+
+		// Only the requested destination is returned.
+		self::request('GET', 'livesearch/forum/0/0/0?q=' . rawurlencode('Your') . '&forum_ids=2', array(), false);
+		$data = json_decode(self::get_content(), true);
+		foreach ($data as $row)
+		{
+			$this->assertSame('2', $row[1]);
+		}
+
+		// An empty destination list disables the results entirely.
+		self::request('GET', 'livesearch/forum/0/0/0?q=' . rawurlencode('Your') . '&forum_ids=', array(), false);
+		$this->assertSame('[]', trim(self::get_content()));
+
 		self::request('GET', 'livesearch/user/0/0/0?q=admin', array(), false);
 		$this->assertNotEmpty(json_decode(self::get_content(), true));
 
 		self::request('GET', 'livesearch/group/0/0/0?q=admin', array(), false);
+		$this->assertNotEmpty(json_decode(self::get_content(), true));
+	}
+
+	public function test_locked_forums_are_hidden()
+	{
+		$this->login();
+		$this->admin_login();
+
+		$forum_name = 'Live search locked forum ' . uniqid();
+		$topic_title = 'Live search locked topic ' . uniqid();
+
+		$crawler = self::request('GET', "adm/index.php?i=acp_forums&mode=manage&sid={$this->sid}");
+		$form = $crawler->selectButton('addforum')->form(array(
+			'forum_name'	=> $forum_name,
+		));
+		$crawler = self::submit($form);
+		$form = $crawler->selectButton('update')->form(array(
+			'forum_perm_from'	=> 2,
+		));
+		self::submit($form);
+
+		$db = $this->get_db();
+		$result = $db->sql_query('SELECT forum_id FROM ' . FORUMS_TABLE . " WHERE forum_name = '" . $db->sql_escape($forum_name) . "'");
+		$forum_id = (int) $db->sql_fetchfield('forum_id');
+		$db->sql_freeresult($result);
+		$this->assertGreaterThan(0, $forum_id);
+
+		$this->create_topic($forum_id, $topic_title, 'Locked forum topic body.');
+
+		$db->sql_query('UPDATE ' . FORUMS_TABLE . "
+			SET forum_password = '" . $db->sql_escape($this->get_passwords_manager()->hash('live_search_password')) . "'
+			WHERE forum_id = " . (int) $forum_id);
+		$this->purge_cache();
+
+		// The forum stays hidden until its password is entered in this session.
+		self::request('GET', 'livesearch/topic/0/0/0?q=' . rawurlencode($topic_title), array(), false);
+		$this->assertSame('[]', trim(self::get_content()));
+
+		self::request('GET', 'livesearch/forum/0/0/0?q=' . rawurlencode($forum_name), array(), false);
+		$this->assertSame('[]', trim(self::get_content()));
+
+		$sql = 'INSERT INTO ' . FORUMS_ACCESS_TABLE . ' ' . $db->sql_build_array('INSERT', array(
+			'forum_id'		=> (int) $forum_id,
+			'user_id'		=> 2,
+			'session_id'	=> (string) $this->sid,
+		));
+		$db->sql_query($sql);
+
+		self::request('GET', 'livesearch/topic/0/0/0?q=' . rawurlencode($topic_title), array(), false);
+		$data = json_decode(self::get_content(), true);
+		$this->assertNotEmpty($data);
+		$this->assertSame($topic_title, $data[0][0]);
+
+		self::request('GET', 'livesearch/forum/0/0/0?q=' . rawurlencode($forum_name), array(), false);
 		$this->assertNotEmpty(json_decode(self::get_content(), true));
 	}
 }

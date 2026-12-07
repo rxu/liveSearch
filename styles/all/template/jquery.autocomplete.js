@@ -700,7 +700,9 @@
         mustMatch: false,
         matchCase: false,
         matchInside: true,
-        matchSubset: true,
+        // Remote results are limited by the server, so cached results for a
+        // shorter prefix may not contain every match for a longer query.
+        matchSubset: false,
         useCache: true,
         maxCacheLength: 10,
         autoFill: false,

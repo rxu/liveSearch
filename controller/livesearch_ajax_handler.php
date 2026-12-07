@@ -97,7 +97,7 @@ class livesearch_ajax_handler
 		switch ($action)
 		{
 			case 'forum':
-				return new JsonResponse($this->search_service->search_forums($q));
+				return new JsonResponse($this->search_service->search_forums($q, $this->get_forum_ids()));
 			case 'topic':
 			case 'similartopic':
 				return new JsonResponse($this->search_service->search_topics($q));
@@ -125,6 +125,25 @@ class livesearch_ajax_handler
 	protected function get_start()
 	{
 		return max(0, (int) $this->request->variable('start', 0));
+	}
+
+	/**
+	 * Get the forum ids the forum search is limited to.
+	 *
+	 * The MCP move dialog sends the ids of its selectable destinations.
+	 *
+	 * @return array|null	Null when the results are not limited
+	 */
+	protected function get_forum_ids()
+	{
+		if (!$this->request->is_set('forum_ids'))
+		{
+			return null;
+		}
+
+		$forum_ids = array_map('intval', explode(',', (string) $this->request->variable('forum_ids', '')));
+
+		return array_values(array_filter($forum_ids));
 	}
 
 	/**

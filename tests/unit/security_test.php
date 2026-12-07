@@ -39,6 +39,15 @@ class security_test extends \phpbb_test_case
 		$this->assertStringNotContainsString('console.log(', $js);
 	}
 
+	public function test_autocomplete_filters_remote_results_case_insensitively()
+	{
+		$js = file_get_contents($this->get_ext_path() . '/styles/all/template/jquery.autocomplete.js');
+
+		$this->assertRegExp('/matchCase:\s*false/', $js);
+		// A shorter prefix cache must not hide matches for a longer query.
+		$this->assertRegExp('/matchSubset:\s*false/', $js);
+	}
+
 	public function test_route_parameters_are_numeric()
 	{
 		$routing = file_get_contents($this->get_ext_path() . '/config/routing.yml');

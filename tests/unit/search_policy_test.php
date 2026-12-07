@@ -24,9 +24,10 @@ class search_policy_test extends \phpbb_test_case
 	 * @param array $permissions
 	 * @param array $acl_getf
 	 * @param int $user_id
+	 * @param array $locked_forums
 	 * @return search_policy
 	 */
-	protected function get_policy(array $config, array $permissions = array(), array $acl_getf = array(), $user_id = 2)
+	protected function get_policy(array $config, array $permissions = array(), array $acl_getf = array(), $user_id = 2, array $locked_forums = array())
 	{
 		$auth = $this->getMockBuilder('\phpbb\auth\auth')
 			->disableOriginalConstructor()
@@ -44,6 +45,7 @@ class search_policy_test extends \phpbb_test_case
 			->disableOriginalConstructor()
 			->getMock();
 		$user->data = array('user_id' => $user_id);
+		$user->method('get_passworded_forums')->willReturn($locked_forums);
 
 		return new search_policy(new \phpbb\config\config($config), $auth, $user);
 	}
@@ -125,10 +127,13 @@ class search_policy_test extends \phpbb_test_case
 			'live_search_exclude_forums' => '3, 4, abc',
 		), array(), array(
 			'!f_read'	=> array(2 => array('forum_id' => 2), 5 => array('forum_id' => 5)),
-			'f_read'	=> array(1 => array('forum_id' => 1), 2 => array('forum_id' => 2)),
-		), 2);
+			'!f_search'	=> array(7 => array('forum_id' => 7)),
+			'f_read'	=> array(1 => array('forum_id' => 1), 2 => array('forum_id' => 2), 3 => array('forum_id' => 3), 6 => array('forum_id' => 6)),
+		), 2, array(6));
 
-		$this->assertSame(array(2, 5, 3, 4), $policy->get_excluded_forum_ids());
-		$this->assertSame(array(1, 2), $policy->get_readable_forum_ids());
+		$this->assertSame(array(2, 5, 7, 3, 4, 6), $policy->get_excluded_forum_ids());
+		$this->assertSame(array(2, 5, 3, 4, 6), $policy->get_author_excluded_forum_ids());
+		$this->assertSame(array(1, 2, 3, 6), $policy->get_readable_forum_ids());
+		$this->assertSame(array(1, 2), $policy->get_visible_forum_ids());
 	}
 }

@@ -29,7 +29,7 @@ class search_service_test extends \phpbb_test_case
 		$policy = $this->getMockBuilder('\alg\livesearch\service\search_policy')
 			->disableOriginalConstructor()
 			->getMock();
-		$policy->method('get_readable_forum_ids')->willReturn(array(1));
+		$policy->method('get_visible_forum_ids')->willReturn(array(1, 2));
 		$policy->method('get_excluded_forum_ids')->willReturn(array(2));
 		$policy->method('get_limit')->willReturn(2);
 
@@ -73,6 +73,18 @@ class search_service_test extends \phpbb_test_case
 		);
 
 		$this->assertSame(array(array('Forum', '1')), $service->search_forums('FO'));
+	}
+
+	public function test_search_forums_is_limited_to_allowed_ids()
+	{
+		list($service, , $repository) = $this->get_service(array(), array());
+
+		$repository->expects($this->once())
+			->method('find_forums')
+			->with('FO', array(1), 2)
+			->willReturn(array());
+
+		$this->assertSame(array(), $service->search_forums('FO', array(1, 4)));
 	}
 
 	public function test_search_topics()

@@ -78,7 +78,7 @@ class user_content_service
 		$author_id = (int) $author_id;
 		$start = max(0, (int) $start);
 
-		$excluded_forum_ids = $this->policy->get_excluded_forum_ids();
+		$excluded_forum_ids = $this->policy->get_author_excluded_forum_ids();
 		$subforum_ids = $forum_id ? $this->repository->get_subforum_ids($forum_id) : array();
 
 		$total_count = $this->repository->count_user_topics($author_id, $forum_id, $subforum_ids, $excluded_forum_ids);
@@ -186,7 +186,7 @@ class user_content_service
 		$author_id = (int) $author_id;
 		$start = max(0, (int) $start);
 
-		$excluded_forum_ids = $this->policy->get_excluded_forum_ids();
+		$excluded_forum_ids = $this->policy->get_author_excluded_forum_ids();
 		$subforum_ids = $forum_id ? $this->repository->get_subforum_ids($forum_id) : array();
 
 		$total_count = $this->repository->count_user_posts($author_id, $forum_id, $topic_id, $subforum_ids, $excluded_forum_ids);
