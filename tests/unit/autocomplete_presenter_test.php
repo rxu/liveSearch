@@ -95,7 +95,7 @@ class autocomplete_presenter_test extends \phpbb_test_case
 		$this->assertSame(array('profile', 'pm', 'email', 'jabber'), array_keys($urls));
 		$this->assertStringContainsString('mode=viewprofile&u=2', $urls['profile']);
 		$this->assertStringContainsString('i=pm&mode=compose&u2', $urls['pm']);
-		$this->assertStringContainsString('email&u=2', $urls['email']);
+		$this->assertStringContainsString('mode=email&u=2', $urls['email']);
 		$this->assertStringContainsString('mode=contact&action=jabber&u=2', $urls['jabber']);
 		$this->assertStringNotContainsString('&amp;', implode(' ', $urls));
 	}

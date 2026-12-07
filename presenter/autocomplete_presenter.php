@@ -210,7 +210,7 @@ class autocomplete_presenter
 			&& ((!empty($seeking_user['user_allow_viewemail']) && $this->auth->acl_get('u_sendemail')) || $this->auth->acl_get('a_email')))
 		{
 			return ($this->config['board_email_form'] && $this->config['email_enable'])
-				? append_sid("{$this->phpbb_root_path}memberlist.$this->php_ext", "email&u=$seeking_user_id", false)
+				? append_sid("{$this->phpbb_root_path}memberlist.$this->php_ext", "mode=email&u=$seeking_user_id", false)
 				: (($this->config['board_hide_emails'] && !$this->auth->acl_get('a_email')) ? '' : 'mailto:' . $seeking_user['user_email']);
 		}
 
