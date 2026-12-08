@@ -4,6 +4,52 @@
  * Copyright (c) Dylan Verheul <dylan.verheul@gmail.com>
  */
 (function ($) {
+    /**
+     * Decode the HTML entities that phpBB applies to user input before it is
+     * stored (htmlspecialchars with ENT_COMPAT, plus numeric entities used for
+     * emoji). Results are no longer inserted as HTML, so they have to be
+     * decoded here to be displayed as the text the user actually entered.
+     *
+     * @param {*} value
+     * @return {string}
+     */
+    function decodeEntities(value) {
+        var text = String(value === undefined || value === null ? '' : value);
+        if (text.indexOf('&') === -1) {
+            return text;
+        }
+
+        return text
+            .replace(/&#x([0-9a-f]+);/gi, function (match, hex) {
+                return fromCodePoint(parseInt(hex, 16));
+            })
+            .replace(/&#([0-9]+);/g, function (match, dec) {
+                return fromCodePoint(parseInt(dec, 10));
+            })
+            .replace(/&lt;/g, '<')
+            .replace(/&gt;/g, '>')
+            .replace(/&quot;/g, '"')
+            .replace(/&apos;/g, "'")
+            // Decoded last so that "&amp;lt;" becomes "&lt;", not "<".
+            .replace(/&amp;/g, '&');
+    }
+
+    /**
+     * Convert a code point to a string, including code points above the BMP.
+     *
+     * @param {number} code
+     * @return {string}
+     */
+    function fromCodePoint(code) {
+        if (!isFinite(code) || code < 0 || code > 0x10FFFF) {
+            return '';
+        }
+        if (code <= 0xFFFF) {
+            return String.fromCharCode(code);
+        }
+        code -= 0x10000;
+        return String.fromCharCode(0xD800 + (code >> 10), 0xDC00 + (code & 0x3FF));
+    }
 
     /**
     * Autocompleter Object
@@ -478,7 +524,7 @@
         var numResults = this.options.maxItemsToShow > 0 ? Math.min(this.options.maxItemsToShow, results.length) : results.length;
         for (i = 0; i < numResults; i++) {
             result = results[i];
-            $li = $('<li>' + this.showResult(result.value, result.data) + '</li>');
+            $li = $('<li>').append(this.renderResult(result.value, result.data));
             $li.data('value', result.value);
             $li.data('data', result.data);
             $li.click(function () {
@@ -503,7 +549,7 @@
         // Alway recalculate position before showing since window size or
         // input element location may have changed. This fixes #14
         this.position();
-        this.dom.$results.html($ul).show();
+        this.dom.$results.empty().append($ul).show();
        extraWidth = this.dom.$results.outerWidth() - this.dom.$results.width();
         $('li', this.dom.$results).hover(
 			function () { self.focusItem(this); },
@@ -521,6 +567,31 @@
             return value;
         }
     };
+
+    /**
+     * Turn a showResult() value into something that can be safely appended to
+     * the results list.
+     *
+     * A DOM node or a jQuery object is used as is (this is how the bundled
+     * showResult callbacks add the <strong> highlight). Anything else is
+     * decoded and added as a plain text node, so arbitrary markup can never be
+     * injected through the JSON response.
+     *
+     * @param {string} value
+     * @param {*} data
+     * @return {Node|jQuery}
+     */
+    $.Autocompleter.prototype.renderResult = function (value, data) {
+        var rendered = this.showResult(value, data);
+
+        if (rendered && (rendered.jquery || rendered.nodeType === 1 || rendered.nodeType === 3 || rendered.nodeType === 11)) {
+            return rendered;
+        }
+
+        return document.createTextNode(decodeEntities(rendered));
+    };
+
+    $.Autocompleter.decodeEntities = decodeEntities;
 
     $.Autocompleter.prototype.autoFill = function (value, filter) {
         var lcValue, lcFilter, valueLength, filterLength;
@@ -592,7 +663,7 @@
     $.Autocompleter.prototype.selectItem = function ($li) {
         var value = $li.data('value');
         var data = $li.data('data');
-        var displayValue = this.displayValue(value, data);
+        var displayValue = decodeEntities(this.displayValue(value, data));
         this.lastProcessedValue_ = displayValue;
         this.lastSelectedValue_ = displayValue;
         this.dom.$elem.val(displayValue).focus();

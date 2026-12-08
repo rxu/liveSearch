@@ -48,6 +48,51 @@ class security_test extends \phpbb_test_case
 		$this->assertRegExp('/matchSubset:\s*false/', $js);
 	}
 
+	public function test_autocomplete_renders_results_as_dom_nodes()
+	{
+		foreach (array(
+			'/styles/all/template/jquery.autocomplete.js',
+			'/adm/style/jquery.autocomplete.js',
+		) as $path)
+		{
+			$js = file_get_contents($this->get_ext_path() . $path);
+
+			// showResult() output must be appended as a node instead of being
+			// concatenated into a HTML string or injected with .html().
+			$this->assertStringNotContainsString("\$li = \$('<li>' +", $js);
+			$this->assertStringContainsString('this.renderResult(result.value, result.data)', $js);
+			$this->assertStringNotContainsString('.html($ul)', $js);
+			$this->assertStringContainsString('document.createTextNode(decodeEntities(rendered))', $js);
+
+			// The selected value must be decoded as a whole instead of the
+			// &quot;-only workaround.
+			$this->assertStringNotContainsString('.displayValue(value, data).replace(', $js);
+			$this->assertStringContainsString('var displayValue = decodeEntities(this.displayValue(value, data));', $js);
+		}
+	}
+
+	public function test_live_search_results_are_built_without_html_strings()
+	{
+		$js = file_get_contents($this->get_ext_path() . '/styles/all/template/live_search.js');
+
+		$this->assertStringNotContainsString("'<span style=\"\">' + hilight", $js);
+		$this->assertStringNotContainsString("'<strong>\$1</strong>'", $js);
+		$this->assertStringNotContainsString('+ data[2] +', $js);
+		$this->assertStringNotContainsString("var dd = '<dd>'", $js);
+		$this->assertStringContainsString('document.createDocumentFragment', $js);
+		$this->assertStringContainsString('$.Autocompleter.decodeEntities(item.value)', $js);
+	}
+
+	public function test_acp_live_search_results_are_built_without_html_strings()
+	{
+		$js = file_get_contents($this->get_ext_path() . '/adm/style/acp_live_search.js');
+
+		$this->assertStringNotContainsString("'<span style=\"\">' + hilight", $js);
+		$this->assertStringNotContainsString("var new_option = '<option", $js);
+		$this->assertStringContainsString('document.createDocumentFragment', $js);
+		$this->assertStringContainsString('$.Autocompleter.decodeEntities(item.value)', $js);
+	}
+
 	public function test_route_parameters_are_numeric()
 	{
 		$routing = file_get_contents($this->get_ext_path() . '/config/routing.yml');

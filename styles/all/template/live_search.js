@@ -88,7 +88,7 @@
                 hideAfterSelect:LIVE_SEARCH_HIDE_AFTER_SELECT,
 
 		        showResult: function (value, data) {
-		            return '<span style="">' + hilight(value, $(".forum-live-search").val()) + '</span>';
+		            return $('<span>').append(hilight(value, $(".forum-live-search").val()));
 		        },
 		        onItemSelect: function (item) {
 		            goto_forum(item);
@@ -108,7 +108,10 @@
                 hideAfterSelect:LIVE_SEARCH_HIDE_AFTER_SELECT,
 
 		        showResult: function (value, data) {
-		            return '<span style="">' + hilight(value, $(".topic-live-search").val()) + data[2] + '</span>';
+		            return $('<span>').append(
+		                hilight(value, $(".topic-live-search").val()),
+		                hilight(data[2], '')
+		            );
 		        },
 		        onItemSelect: function (item) {
 		            goto_topic(item);
@@ -161,7 +164,7 @@
                     hideAfterSelect:LIVE_SEARCH_HIDE_AFTER_SELECT,
 
 		            showResult: function (value, data) {
-		                return '<span style="">' + hilight(value, $('.ls-similartopics').next().find('input[name=subject]').val()) + '</span>';
+		                return $('<span>').append(hilight(value, $('.ls-similartopics').next().find('input[name=subject]').val()));
 		            },
 		            onItemSelect: function (item) {
 		                goto_topic(item);
@@ -180,14 +183,52 @@
     });
 
 
+    /**
+     * Render a value as DOM nodes, wrapping the matches of "term" in <strong>.
+     *
+     * The server escapes user input with htmlspecialchars() before storing it,
+     * so the entities have to be decoded first. The result is built from text
+     * nodes and <strong> elements instead of an HTML string, which keeps the
+     * autocomplete dropdown safe even if unescaped markup ever reaches the
+     * JSON response.
+     *
+     * @param {*} value
+     * @param {*} term
+     * @return {DocumentFragment}
+     */
     function hilight(value, term) {
-        value = String(value || '');
-        term = String(term || '');
+        var text = $.Autocompleter.decodeEntities(value);
+        var fragment = document.createDocumentFragment();
+        var position = 0;
+        var match;
+
+        term = String(term === undefined || term === null ? '' : term);
         if (term === '') {
-            return value;
+            fragment.appendChild(document.createTextNode(text));
+            return fragment;
         }
+
         var pattern = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-        return value.replace(new RegExp('(' + pattern + ')', 'gi'), '<strong>$1</strong>');
+        var regex = new RegExp('(' + pattern + ')', 'gi');
+
+        while ((match = regex.exec(text)) !== null) {
+            if (match.index > position) {
+                fragment.appendChild(document.createTextNode(text.slice(position, match.index)));
+            }
+            fragment.appendChild($('<strong>').text(match[1]).get(0));
+            position = match.index + match[1].length;
+
+            // Guard against an empty match, which would loop forever.
+            if (match[1].length === 0) {
+                regex.lastIndex++;
+            }
+        }
+
+        if (position < text.length) {
+            fragment.appendChild(document.createTextNode(text.slice(position)));
+        }
+
+        return fragment;
     }
     function goto_forum(item) {
         var f = item.data[0];
@@ -296,7 +337,8 @@
     function  goto_user_pm(item) {
         if (item == null || item.value == null || item.value == undefined) return;
         	var old_value = $("#username_list").val();
-			var new_value = (old_value)? old_value+'\n'+item.value : item.value;
+			var user = $.Autocompleter.decodeEntities(item.value);
+			var new_value = (old_value)? old_value+'\n'+user : user;
 			$("#username_list").val(new_value);
 
     }
@@ -353,7 +395,7 @@
             fixedPos:false,
             minChars: LIVE_SEARCH_MIN_NUM_SYMBLOLS_USER_MCP,
             showResult: function (value, data) {
-                return '<span style="">' + hilight(value, $(elem).val()) + '</span>';
+                return $('<span>').append(hilight(value, $(elem).val()));
             },
             onItemSelect: function (item) {
                 if(txtarea !=null)
@@ -377,7 +419,10 @@
 		        minChars: minChars_topic,
 
 		        showResult: function (value, data) {
-		            return '<span style="">' + hilight(value, $(elem).val()) + data[2] + '</span>';
+		            return $('<span>').append(
+		                hilight(value, $(elem).val()),
+		                hilight(data[2], '')
+		            );
 		        },
 		        onItemSelect: function (item) {
                     if(totopicElem !=null)
@@ -391,8 +436,11 @@
 
                         }
                         var topicLink = S_CANONICAL_TOPIC_TYPE ? '?f=' + item.data[1] + '&t=' + item.data[0] :  '?t=' + item.data[0];
-                        var dd = '<dd>' + L_LIVE_SEARCH_YOU_SELECTED_TOPIC + item.data[0] + ': <a href="./viewtopic.php'  + topicLink +'">' + item.value + '.' + '</a>';
-                        $(dl).append(dd);
+                        var $dd = $('<dd>').append(
+                            document.createTextNode(L_LIVE_SEARCH_YOU_SELECTED_TOPIC + item.data[0] + ': '),
+                            $('<a>').attr('href', './viewtopic.php' + topicLink).append(hilight(item.value, ''), document.createTextNode('.'))
+                        );
+                        $(dl).append($dd);
                     }
 		            //goto_topic(item);
 		        }
@@ -412,7 +460,7 @@
             minChars: minChars_forum,
             fixedPos:false,
             showResult: function (value, data) {
-                return '<span style="">' + hilight(value, $(elem).val()) + '</span>';
+                return $('<span>').append(hilight(value, $(elem).val()));
             },
             onItemSelect: function (item) {
                 select_combo(item, cbo);
@@ -438,18 +486,21 @@
 
     function select_combo(item, cbo)
     {
-       $(cbo).find("option[value='" + item.data[0] + "']").attr("selected","selected");
+       var value = String(item.data[0]);
+       $(cbo).find('option').filter(function () {
+           return this.value === value;
+       }).attr('selected', 'selected');
     }
 
     function add_user_to_textarea(item, txtarea)
     {
-        var user = item.value;
+        var user = $.Autocompleter.decodeEntities(item.value);
         var new_val = $.trim( $(txtarea).val());
         if (new_val.indexOf(user) <0)
         {
             if (new_val != ''  )
                 new_val = new_val + '\n';
-            new_val = new_val + item.value;
+            new_val = new_val + user;
         }
         $(txtarea).val(new_val);
     }
