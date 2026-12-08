@@ -248,32 +248,73 @@
 
 
 
+    /**
+     * Render a value as DOM nodes, wrapping the matches of "term" in <strong>.
+     *
+     * The server escapes user input with htmlspecialchars() before storing it,
+     * so the entities have to be decoded first. The result is built from text
+     * nodes and <strong> elements instead of an HTML string, which keeps the
+     * autocomplete dropdown safe even if unescaped markup ever reaches the
+     * JSON response.
+     *
+     * @param {*} value
+     * @param {*} term
+     * @return {DocumentFragment}
+     */
     function hilight(value, term) {
-        value = String(value || '');
-        term = String(term || '');
+        var text = $.Autocompleter.decodeEntities(value);
+        var fragment = document.createDocumentFragment();
+        var position = 0;
+        var match;
+
+        term = String(term === undefined || term === null ? '' : term);
         if (term === '') {
-            return value;
+            fragment.appendChild(document.createTextNode(text));
+            return fragment;
         }
+
         var pattern = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-        return value.replace(new RegExp('(' + pattern + ')', 'gi'), '<strong>$1</strong>');
+        var regex = new RegExp('(' + pattern + ')', 'gi');
+
+        while ((match = regex.exec(text)) !== null) {
+            if (match.index > position) {
+                fragment.appendChild(document.createTextNode(text.slice(position, match.index)));
+            }
+            fragment.appendChild($('<strong>').text(match[1]).get(0));
+            position = match.index + match[1].length;
+
+            // Guard against an empty match, which would loop forever.
+            if (match[1].length === 0) {
+                regex.lastIndex++;
+            }
+        }
+
+        if (position < text.length) {
+            fragment.appendChild(document.createTextNode(text.slice(position)));
+        }
+
+        return fragment;
     }
 
 
 //*************common hande functions*****
     function select_combo(item, cbo)
     {
-       $(cbo).find("option[value='" + item.data[0] + "']").attr("selected","selected");
+       var value = String(item.data[0]);
+       $(cbo).find('option').filter(function () {
+           return this.value === value;
+       }).attr('selected', 'selected');
     }
 
     function add_user_to_textarea(item, txtarea)
     {
-        var user = item.value;
+        var user = $.Autocompleter.decodeEntities(item.value);
         var new_val = $.trim( $(txtarea).val());
         if (new_val.indexOf(user) <0)
         {
             if (new_val != ''  )
                 new_val = new_val + '\n';
-            new_val = new_val + item.value;
+            new_val = new_val + user;
         }
         $(txtarea).val(new_val);
     }
@@ -290,7 +331,7 @@
                     fixedPos:false,
                     minChars: LIVE_SEARCH_MIN_NUM_SYMBLOLS_FORUM_ACP,
                     showResult: function (value, data) {
-                        return '<span style="">' + hilight(value, $(elem).val()) + '</span>';
+                        return $('<span>').append(hilight(value, $(elem).val()));
                     },
                     onItemSelect: function (item) {
                     select_combo(item, cbo);
@@ -311,7 +352,7 @@
             fixedPos:false,
             minChars: LIVE_SEARCH_MIN_NUM_SYMBLOLS_USER_ACP,
             showResult: function (value, data) {
-                return '<span style="">' + hilight(value, $(elem).val()) + '</span>';
+                return $('<span>').append(hilight(value, $(elem).val()));
             },
             onItemSelect: function (item) {
                 if(txtarea !=null)
@@ -334,7 +375,7 @@
             fixedPos:false,
             minChars: LIVE_SEARCH_MIN_NUM_SYMBLOLS_GROUP_ACP,
             showResult: function (value, data) {
-                return '<span style="">' + hilight(value, $(elem).val()) + '</span>';
+                return $('<span>').append(hilight(value, $(elem).val()));
             },
             onItemSelect: function (item) {
                     group_action(item, grpAction);
@@ -352,9 +393,9 @@
                 select_combo(item, cbo);
                 break;
             case enmGrpAction.FORUM_LOCAL:
-               var new_option = '<option value="' + item.data[0] + '">' + item.value + '</option>';
                 var id = item.data[0];
-                $("#groups").find("select[name='group_id[]']").append(new_option);
+                var $option = $('<option>').val(id).text($.Autocompleter.decodeEntities(item.value));
+                $("#groups").find("select[name='group_id[]']").append($option);
                 $("#add_groups").find("select[name='group_id[]'] option[value='" + id + "']").remove();
                 break;
             case enmGrpAction.GROUP_POSITION_GENERAL:
